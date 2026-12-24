@@ -6,311 +6,297 @@
   <link rel="icon" href="data:," />
   <title>신대레포츠공원 그저테니스 코트 이용 프로그램</title>
   <style>
-    :root {
-      --bg: #0b1220;
-      --panel: #121c30;
-      --panel-2: #182540;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.22);
-      --on-glow: rgba(16, 185, 129, 0.35);
-      --accent: #38bdf8;
-      --kakao: #fee500;
-    }
-
-    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top, #13223d 0%, var(--bg) 55%);
-      color: var(--text);
-      min-height: 100vh;
+      background: #0b1220;
+      color: #f1f5f9;
       padding: 16px;
     }
-
-    .app { max-width: 1000px; margin: 0 auto; }
-
-    header {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
+    .wrap { max-width: 1000px; margin: 0 auto; }
+    .top {
+      background: #121c30;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      padding: 16px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-
-    .title-wrap h1 { margin: 0; font-size: 1.2rem; letter-spacing: -0.02em; }
-    .title-wrap p { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
-
-    .toolbar { display: flex; gap: 8px; }
-
+    .top h1 { margin: 0; font-size: 1.15rem; }
+    .top p { margin: 4px 0 0; font-size: 0.85rem; color: #94a3b8; }
+    .btns { display: flex; gap: 8px; }
     button {
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
+      background: #1e293b;
+      color: #f8fafc;
     }
-    button:hover { background: #22355b; transform: translateY(-1px); }
-    button:active { transform: translateY(0); }
-
-    .btn-kakao { background: var(--kakao); color: #191919; border-color: transparent; }
-    .btn-kakao:hover { background: #f3da00; }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-    }
-
-    .status-bar {
-      margin-top: 12px;
+    .kakao { background: #fee500; color: #111827; }
+    .danger { background: #dc2626; color: #fff; }
+    .meta {
       display: flex;
-      align-items: center;
       justify-content: space-between;
       font-size: 0.85rem;
-      color: var(--muted);
-      padding: 0 4px;
+      color: #cbd5e1;
+      margin: 12px 2px;
     }
-
-    .live-badge { display: inline-flex; align-items: center; gap: 6px; color: #d1fae5; font-weight: 600; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; }
-
     .grid {
-      margin-top: 14px;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
     }
-    @media (min-width: 760px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
-    .court {
-      position: relative;
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .card {
+      background: #121c30;
+      border: 2px solid #334155;
       border-radius: 14px;
-      border: 2px solid rgba(148, 163, 184, 0.25);
-      background: linear-gradient(180deg, #1b283d 0%, #111827 100%);
-      padding: 12px;
-      min-height: 192px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      padding: 10px;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
-    .court.on {
+    .card.on {
+      background: #064e3b;
       border-color: #34d399;
-      background: linear-gradient(180deg, #0f5132 0%, #064e3b 100%);
-      box-shadow: 0 0 22px var(--on-glow), inset 0 0 16px rgba(167, 243, 208, 0.22);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
     }
-    .court.selected { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-    .court-top, .court-foot { display: flex; align-items: center; justify-content: space-between; }
-    .court-num { font-size: 1.05rem; font-weight: 800; }
-    .state-pill {
+    .card.selected { outline: 3px solid #38bdf8; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .pill {
       font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.7);
+      color: #cbd5e1;
     }
-    .court.on .state-pill { background: #ecfdf5; color: #065f46; border-color: transparent; }
-
-    /* 테니스 코트 라인 + 서비스 박스 + 네트 */
-    .court-lines {
+    .card.on .pill { background: #ecfdf5; color: #065f46; }
+    .court-svg-wrap {
       position: relative;
-      flex: 1;
-      margin: 10px 0;
-      border: 2px solid rgba(255, 255, 255, 0.42);
-      border-radius: 6px;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1e3a5f;
+    }
+    .card.on .court-svg-wrap { background: #047857; }
+    .court-svg-wrap svg { width: 100%; height: 100%; display: block; }
+    .banner {
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
       padding: 6px;
-      overflow: hidden;
-    }
-    .court-lines::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.65);
-      transform: translateY(-50%);
-    }
-    .court-lines::after {
-      content: "";
-      position: absolute;
-      left: 18%;
-      right: 18%;
-      top: 22%;
-      bottom: 22%;
-      border-left: 1.5px solid rgba(255, 255, 255, 0.25);
-      border-right: 1.5px solid rgba(255, 255, 255, 0.25);
+      text-align: center;
       pointer-events: none;
     }
-    .service-line {
-      position: absolute;
-      left: 18%;
-      right: 18%;
-      top: 50%;
-      height: 62%;
-      transform: translateY(-50%);
-      border-top: 1.5px solid rgba(255, 255, 255, 0.25);
-      border-bottom: 1.5px solid rgba(255, 255, 255, 0.25);
-      pointer-events: none;
-    }
-
-    .community-banner {
-      position: relative;
-      z-index: 2;
-      background: rgba(2, 44, 34, 0.94);
+    .banner span {
+      background: rgba(2, 44, 34, 0.92);
       border: 1px solid #6ee7b7;
-      color: #d1fae5;
-      font-size: 0.78rem;
+      color: #ecfdf5;
+      font-size: 0.76rem;
       font-weight: 800;
-      padding: 5px 8px;
-      border-radius: 8px;
-    }
-    .off-label {
-      position: relative;
-      z-index: 2;
-      color: var(--muted);
-      font-size: 0.78rem;
-      background: rgba(15, 23, 42, 0.76);
       padding: 4px 8px;
-      border-radius: 8px;
+      border-radius: 7px;
     }
-
-    .court-foot { font-size: 0.75rem; color: rgba(255, 255, 255, 0.82); }
-
+    .banner.off span {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(148, 163, 184, 0.45);
+      color: #e2e8f0;
+      font-weight: 600;
+    }
     .panel {
       margin-top: 14px;
-      background: var(--panel);
-      border: 1px solid var(--border);
+      background: #121c30;
+      border: 1px solid rgba(148, 163, 184, 0.25);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
       display: none;
     }
     .panel.active { display: block; }
-    .transfer-targets { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0f172a;
-      border: 1px solid #38bdf8;
-      color: #f8fafc;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 100;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .targets { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div class="title-wrap">
+  <div class="wrap">
+    <div class="top">
+      <div>
         <h1>신대레포츠공원 그저테니스 코트 이용 프로그램</h1>
-        <p>터치 한 번으로 실시간 ON/OFF · 이동 시 기존 코트 OFF → 새 코트 ON</p>
+        <p>터치 한 번으로 ON/OFF · 사용 중 코트 터치 시 이동/OFF</p>
       </div>
-      <div class="toolbar">
-        <button type="button" class="btn-kakao" id="shareKakaoBtn">카카오톡 공유</button>
-        <button type="button" class="btn-danger" id="allOffBtn">전체 OFF</button>
+      <div class="btns">
+        <button type="button" class="kakao" id="shareBtn">카카오톡 공유</button>
+        <button type="button" class="danger" id="allOffBtn">전체 OFF</button>
       </div>
-    </header>
-
-    <div class="status-bar">
-      <div class="live-badge">
-        <span class="dot" id="syncDot"></span>
-        <span id="syncStatus">실시간 동기화 연결 중...</span>
-      </div>
-      <div id="summaryText">사용중: 0면</div>
     </div>
 
-    <main class="grid" id="courtGrid"></main>
+    <div class="meta">
+      <span id="statusText">화면 준비 완료 (API_URL 연결 전)</span>
+      <span id="summaryText">사용중: 없음</span>
+    </div>
 
-    <section class="panel" id="transferPanel">
-      <h2 id="selectedCourtTitle" style="margin:0 0 6px;font-size:1rem;">코트 이동</h2>
-      <p style="margin:0;color:var(--muted);font-size:0.86rem;">
-        이동할 코트를 누르면 현재 코트는 <strong>OFF</strong> 되고, 새 코트가 <strong>ON</strong> 됩니다.
-      </p>
-      <div class="transfer-targets" id="transferTargets"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn-danger" id="turnOffSelectedBtn">이 코트 끄기 (OFF)</button>
-        <button type="button" id="closePanelBtn">닫기</button>
-      </div>
-    </section>
+    <div class="grid" id="grid"></div>
+
+    <div class="panel" id="panel">
+      <strong id="panelTitle">코트 이동</strong>
+      <div class="targets" id="targets"></div>
+      <button type="button" class="danger" id="offOneBtn">이 코트 끄기 (OFF)</button>
+      <button type="button" id="closeBtn">닫기</button>
+    </div>
   </div>
-
-  <div class="toast" id="toast"></div>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // ▼ 여기에 Google Apps Script 웹 앱 URL(/exec)을 입력하세요.
-      const API_URL = "https://script.google.com/macros/s/AKfycbzqaYYfIDekSkHkx9zIAzSnX4vKO_qPcvfj0mV14wkjUYQiKCbqLFRJ237ah3zHUDCc/exec";
-      const COURT_COUNT = 8;
-      const COMMUNITY_LABEL = "그저테 커뮤니티 사용중";
-      const POLL_MS = 4000;
+      // 필요하면 여기에 Google Apps Script 웹 앱 URL(/exec)을 넣으세요.
+      const API_URL = "";
+      const LABEL = "그저테 커뮤니티 사용중";
+      let courts = Array.from({ length: 8 }, (_, i) => ({ number: i + 1, isOn: false }));
+      let selected = null;
 
-      let state = {
-        courts: Array.from({ length: COURT_COUNT }, (_, i) => ({ number: i + 1, isOn: false }))
-      };
-      let selectedCourt = null;
-      let isBusy = false;
+      const courtSvg = `
+        <svg viewBox="0 0 200 150" aria-hidden="true">
+          <rect x="10" y="10" width="180" height="130" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="3"/>
+          <rect x="10" y="24" width="180" height="102" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+          <line x1="48" y1="24" x2="48" y2="126" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+          <line x1="152" y1="24" x2="152" y2="126" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+          <line x1="48" y1="75" x2="152" y2="75" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+          <line x1="100" y1="4" x2="100" y2="146" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="6 3"/>
+        </svg>
+      `;
 
-      const byId = id => document.getElementById(id);
-      const on = (id, ev, fn) => {
-        const el = byId(id);
-        if (el) el.addEventListener(ev, fn);
-      };
+      function render() {
+        const grid = document.getElementById("grid");
+        const active = courts.filter(c => c.isOn).map(c => c.number + "번");
+        document.getElementById("summaryText").textContent =
+          "사용중: " + (active.length ? active.join(", ") + ` (${active.length}면)` : "없음");
 
-      function showToast(msg) {
-        const toastEl = byId("toast");
-        if (!toastEl) return;
-        toastEl.textContent = msg;
-        toastEl.classList.add("show");
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2000);
-      }
+        grid.innerHTML = "";
+        courts.forEach(c => {
+          const card = document.createElement("div");
+          card.className = "card" + (c.isOn ? " on" : "") + (selected === c.number ? " selected" : "");
+          card.innerHTML = `
+            <div class="card-head">
+              <span>${c.number}번 코트</span>
+              <span class="pill">${c.isOn ? "ON" : "OFF"}</span>
+            </div>
+            <div class="court-svg-wrap">
+              ${courtSvg}
+              <div class="banner ${c.isOn ? "" : "off"}">
+                <span>${c.isOn ? LABEL : "터치하여 ON"}</span>
+              </div>
+            </div>
+          `;
+          card.onclick = () => {
+            if (!c.isOn) {
+              c.isOn = true;
+              selected = c.number;
+              syncPost({ action: "toggle_on", court: c.number });
+            } else {
+              selected = selected === c.number ? null : c.number;
+            }
+            render();
+          };
+          grid.appendChild(card);
+        });
 
-      function setSyncState(ok, text) {
-        const statusEl = byId("syncStatus");
-        const dotEl = byId("syncDot");
-        if (statusEl) statusEl.textContent = text;
-        if (dotEl) {
-          dotEl.style.background = ok ? "#10b981" : "#f59e0b";
-          dotEl.style.boxShadow = ok ? "0 0 8px #10b981" : "0 0 8px #f59e0b";
-        }
-      }
-
-      function hasValidApiUrl() {
-        return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(API_URL.trim());
-      }
-
-      async function fetchState() {
-        if (isBusy) return;
-        if (!hasValidApiUrl()) {
-          setSyncState(false, "API_URL 미설정 (단독 화면 모드)");
+        const panel = document.getElementById("panel");
+        const cur = courts.find(c => c.number === selected && c.isOn);
+        if (!cur) {
+          panel.classList.remove("active");
           return;
         }
+        panel.classList.add("active");
+        document.getElementById("panelTitle").textContent = `${cur.number}번 코트 이동 / 관리`;
+
+        const targets = document.getElementById("targets");
+        targets.innerHTML = "";
+        for (let n = 1; n <= 8; n++) {
+          if (n === cur.number) continue;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = `${n}번으로 이동`;
+          btn.onclick = () => {
+            const target = courts.find(x => x.number === n);
+            cur.isOn = false;
+            target.isOn = true;
+            selected = n;
+            syncPost({ action: "transfer", from: cur.number, to: n });
+            render();
+          };
+          targets.appendChild(btn);
+        }
+
+        document.getElementById("offOneBtn").onclick = () => {
+          cur.isOn = false;
+          selected = null;
+          syncPost({ action: "toggle_off", court: cur.number });
+          render();
+        };
+      }
+
+      async function syncPost(payload) {
+        if (!API_URL) return;
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (Array.isArray(data.courts)) {
+            courts = data.courts;
+            document.getElementById("statusText").textContent = "실시간 공유 중";
+            render();
+          }
+        } catch {
+          document.getElementById("statusText").textContent = "동기화 대기 중";
+        }
+      }
+
+      async function poll() {
+        if (!API_URL) return;
         try {
           const res = await fetch(`${API_URL}?_=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
-          if (Array.isArray(data.courts) && data.courts.length === COURT
+          if (Array.isArray(data.courts)) {
+            courts = data.courts;
+            document.getElementById("statusText").textContent = "실시간 공유 중";
+            render();
+          }
+        } catch {}
+      }
+
+      document.getElementById("closeBtn").onclick = () => { selected = null; render(); };
+      document.getElementById("allOffBtn").onclick = () => {
+        if (!confirm("전체 코트를 OFF 할까요?")) return;
+        courts.forEach(c => (c.isOn = false));
+        selected = null;
+        syncPost({ action: "all_off" });
+        render();
+      };
+      document.getElementById("shareBtn").onclick = async () => {
+        const active = courts.filter(c => c.isOn).map(c => c.number + "번");
+        const msg = `[신대레포츠공원 그저테니스]\n${active.length ? active.join(", ") + " (" + LABEL + ")" : "이용 중 코트 없음"}\n${location.href}`;
+        try { await navigator.clipboard.writeText(msg); alert("복사되었습니다."); } catch { alert(msg); }
+      };
+
+      render();
+      poll();
+      setInterval(poll, 4000);
+    });
+  </script>
+</body>
+</html>
