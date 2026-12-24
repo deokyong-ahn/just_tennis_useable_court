@@ -3,298 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>신대레포츠공원 그저테니스 코트 이용 프로그램</title>
   <style>
-    :root {
-      --bg: #0b1220;
-      --panel: #121c30;
-      --panel-2: #182540;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.2);
-      --on-glow: rgba(16, 185, 129, 0.35);
-      --accent: #38bdf8;
-      --kakao: #fee500;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top, #13223d 0%, var(--bg) 55%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 16px;
-    }
-
-    .app { max-width: 1000px; margin: 0 auto; }
-
-    header {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .title-wrap h1 { margin: 0; font-size: 1.2rem; letter-spacing: -0.02em; }
-    .title-wrap p { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
-
-    .toolbar { display: flex; gap: 8px; }
-
-    button {
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button:hover { background: #22355b; }
-
-    .btn-kakao { background: var(--kakao); color: #191919; border-color: transparent; }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-    }
-
-    .status-bar {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--muted);
-      padding: 0 4px;
-    }
-
-    .live-badge { display: inline-flex; align-items: center; gap: 6px; color: #d1fae5; font-weight: 600; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
-
-    .grid {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    @media (min-width: 760px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
-    .court {
-      border-radius: 14px;
-      border: 2px solid rgba(148, 163, 184, 0.25);
-      background: linear-gradient(180deg, #1b283d 0%, #111827 100%);
-      padding: 12px;
-      min-height: 185px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-    .court.on {
-      border-color: #34d399;
-      background: linear-gradient(180deg, #0f5132 0%, #064e3b 100%);
-      box-shadow: 0 0 22px var(--on-glow);
-    }
-    .court.selected { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-    .court-top, .court-foot { display: flex; align-items: center; justify-content: space-between; }
-    .court-num { font-size: 1.05rem; font-weight: 800; }
-    .state-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.65);
-    }
-    .court.on .state-pill { background: #ecfdf5; color: #065f46; }
-
-    .court-lines {
-      position: relative;
-      flex: 1;
-      margin: 10px 0;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 6px;
-    }
-    .court-lines::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.45);
-    }
-
-    .community-banner {
-      position: relative;
-      z-index: 2;
-      background: rgba(2, 44, 34, 0.92);
-      border: 1px solid #6ee7b7;
-      color: #d1fae5;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 5px 8px;
-      border-radius: 8px;
-    }
-    .off-label {
-      position: relative;
-      z-index: 2;
-      color: var(--muted);
-      font-size: 0.78rem;
-      background: rgba(15, 23, 42, 0.72);
-      padding: 4px 8px;
-      border-radius: 8px;
-    }
-
-    .panel {
-      margin-top: 14px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: none;
-    }
-    .panel.active { display: block; }
-    .transfer-targets { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0f172a;
-      border: 1px solid #38bdf8;
-      color: #f8fafc;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 100;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    body { margin:0; font-family:sans-serif; background:#0b1220; color:#f1f5f9; padding:16px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+    @media (max-width:700px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    .card { border:2px solid #334155; border-radius:12px; padding:14px; min-height:130px; background:#121c30; cursor:pointer; }
+    .card.on { border-color:#34d399; background:#064e3b; }
+    .badge { margin-top:10px; font-size:13px; font-weight:700; color:#a7f3d0; }
+    button { padding:8px 12px; border-radius:8px; border:0; font-weight:700; cursor:pointer; }
+    .kakao { background:#fee500; color:#111; }
+    .off { background:#dc2626; color:#fff; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div class="title-wrap">
-        <h1>신대레포츠공원 그저테니스 코트 이용 프로그램</h1>
-        <p>터치 한 번으로 실시간 ON/OFF · 이동 시 기존 코트 OFF → 새 코트 ON</p>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2 style="margin:0;">신대레포츠공원 그저테니스 코트 이용 프로그램</h2>
+        <div id="summary" style="color:#94a3b8;font-size:14px;margin-top:4px;">사용중: 0면</div>
       </div>
-      <div class="toolbar">
-        <button type="button" class="btn-kakao" id="shareKakaoBtn">카카오톡 공유</button>
-        <button type="button" class="btn-danger" id="allOffBtn">전체 OFF</button>
+      <div>
+        <button class="kakao" id="shareBtn">카카오톡 공유</button>
+        <button class="off" id="allOffBtn">전체 OFF</button>
       </div>
-    </header>
-
-    <div class="status-bar">
-      <div class="live-badge">
-        <span class="dot" id="syncDot"></span>
-        <span id="syncStatus">실시간 동기화 연결 중...</span>
-      </div>
-      <div id="summaryText">사용중: 0면</div>
     </div>
-
-    <main class="grid" id="courtGrid"></main>
-
-    <section class="panel" id="transferPanel">
-      <h2 id="selectedCourtTitle" style="margin:0 0 6px;font-size:1rem;">코트 이동</h2>
-      <p style="margin:0;color:var(--muted);font-size:0.86rem;">
-        이동할 코트를 누르면 현재 코트는 <strong>OFF</strong> 되고, 새 코트가 <strong>ON</strong> 됩니다.
-      </p>
-      <div class="transfer-targets" id="transferTargets"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn-danger" id="turnOffSelectedBtn">이 코트 끄기 (OFF)</button>
-        <button type="button" id="closePanelBtn">닫기</button>
-      </div>
-    </section>
+    <div class="grid" id="grid"></div>
   </div>
-
-  <div class="toast" id="toast"></div>
-
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      // ▼ 여기에 Google Apps Script 웹 앱 URL(/exec)을 입력하세요.
-      const API_URL = "https://script.google.com/macros/s/AKfycbzqaYYfIDekSkHkx9zIAzSnX4vKO_qPcvfj0mV14wkjUYQiKCbqLFRJ237ah3zHUDCc/exec";
-      const COURT_COUNT = 8;
-      const COMMUNITY_LABEL = "그저테 커뮤니티 사용중";
-      const POLL_MS = 4000;
+    const courts = Array.from({ length: 8 }, (_, i) => ({ n: i + 1, on: false }));
+    const grid = document.getElementById("grid");
+    const summary = document.getElementById("summary");
 
-      let state = {
-        courts: Array.from({ length: COURT_COUNT }, (_, i) => ({ number: i + 1, isOn: false }))
-      };
-      let selectedCourt = null;
-      let isBusy = false;
+    function render() {
+      const active = courts.filter(c => c.on).map(c => c.n + "번");
+      summary.textContent = "사용중: " + (active.length ? active.join(", ") : "없음");
+      grid.innerHTML = "";
+      courts.forEach(c => {
+        const el = document.createElement("div");
+        el.className = "card" + (c.on ? " on" : "");
+        el.innerHTML = `<strong>${c.n}번 코트</strong><div>${c.on ? "ON · 사용중" : "OFF · 빈 코트"}</div><div class="badge">${c.on ? "그저테 커뮤니티 사용중" : ""}</div>`;
+        el.onclick = () => { c.on = !c.on; render(); };
+        grid.appendChild(el);
+      });
+    }
 
-      const byId = id => document.getElementById(id);
-      const on = (id, ev, fn) => {
-        const el = byId(id);
-        if (el) el.addEventListener(ev, fn);
-      };
-
-      function showToast(msg) {
-        const toastEl = byId("toast");
-        if (!toastEl) return;
-        toastEl.textContent = msg;
-        toastEl.classList.add("show");
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2000);
-      }
-
-      function setSyncState(ok, text) {
-        const statusEl = byId("syncStatus");
-        const dotEl = byId("syncDot");
-        if (statusEl) statusEl.textContent = text;
-        if (dotEl) dotEl.style.background = ok ? "#10b981" : "#f59e0b";
-      }
-
-      function hasValidApiUrl() {
-        return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(API_URL.trim());
-      }
-
-      async function fetchState() {
-        if (isBusy) return;
-        if (!hasValidApiUrl()) {
-          setSyncState(false, "API_URL 미설정 (단독 화면 모드)");
-          return;
-        }
-        try {
-          const res = await fetch(`${API_URL}?_=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          if (Array.isArray(data.courts) && data.courts.length === COURT_COUNT) {
-            state = data;
-            setSyncState(true, "실시간 공유 중");
-            render();
-          }
-        } catch {
-          setSyncState(false, "연결 지연 중 (자동 재시도)");
-        }
-      }
-
-      async function sendAction(payload, optimisticFn, toastMsg) {
-        optimisticFn();
-        render();
-        if (toastMsg) showToast(toastMsg);
-        if (!hasValidApiUrl()) return;
-
-        isBusy = true;
-        try {
-          const res = await fetch(API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body
+    document.getElementById("allOffBtn").onclick = () => { courts.forEach(c => c.on = false); render(); };
+    document.getElementById("shareBtn").onclick = async () => {
+      const active = courts.filter(c => c.on).map(c => c.n + "번");
+      const msg = `[그저테니스 코트 현황]\n${active.length ? active.join(", ") + " 코트 (그저테 커뮤니티 사용중)" : "이용 중 코트 없음"}\n${location.href}`;
+      try { await navigator.clipboard.writeText(msg); alert("복사되었습니다."); } catch { alert(msg); }
+    };
+    render();
+  </script>
+</body>
+</html>
