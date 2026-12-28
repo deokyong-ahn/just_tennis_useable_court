@@ -6,6 +6,7 @@
   <link rel="icon" href="data:," />
   <title>신대레포츠공원 그저테니스 코트 이용 프로그램</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
@@ -33,15 +34,55 @@
       border-radius: 9px;
       padding: 9px 13px;
       font-weight: 700;
+      font-size: 0.85rem;
       cursor: pointer;
       background: #1e293b;
       color: #f8fafc;
     }
+    button:hover { opacity: 0.92; }
     .kakao { background: #fee500; color: #111827; }
     .danger { background: #dc2626; color: #fff; }
+    .primary { background: #10b981; color: #022c22; }
+    .nick-bar {
+      margin-top: 12px;
+      background: #121c30;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nick-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .nick-left label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #38bdf8;
+      white-space: nowrap;
+    }
+    input[type="text"] {
+      background: #0b1220;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.9rem;
+    }
+    .nick-left input { flex: 1; max-width: 210px; }
+    .nick-hint { font-size: 0.78rem; color: #94a3b8; }
     .meta {
       display: flex;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
       font-size: 0.85rem;
       color: #cbd5e1;
       margin: 12px 2px;
@@ -97,26 +138,70 @@
       position: absolute;
       inset: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       padding: 6px;
       text-align: center;
       pointer-events: none;
     }
-    .banner span {
+    .banner .status-badge {
       background: rgba(2, 44, 34, 0.92);
       border: 1px solid #6ee7b7;
       color: #ecfdf5;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-radius: 7px;
     }
-    .banner.off span {
+    .banner.off .status-badge {
       background: rgba(15, 23, 42, 0.72);
       border-color: rgba(148, 163, 184, 0.45);
       color: #e2e8f0;
       font-weight: 600;
+    }
+    .players-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3px;
+      max-width: 96%;
+    }
+    .player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .chip-del {
+      background: transparent;
+      color: #fca5a5;
+      border: 0;
+      padding: 0 2px;
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .card-foot {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-foot-names {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .panel {
       margin-top: 14px;
@@ -127,7 +212,22 @@
       display: none;
     }
     .panel.active { display: block; }
-    .targets { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .panel-players {
+      margin: 8px 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+    .add-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .add-row input { flex: 1; min-width: 150px; max-width: 220px; }
+    .panel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .targets { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
   </style>
 </head>
 <body>
@@ -135,7 +235,7 @@
     <div class="top">
       <div>
         <h1>신대레포츠공원 그저테니스 코트 이용 프로그램</h1>
-        <p>터치 한 번으로 ON/OFF · 사용 중 코트 터치 시 이동/OFF</p>
+        <p>누구나 이름을 적고 코트를 터치하면 사용 인원과 명단이 실시간 공유됩니다.</p>
       </div>
       <div class="btns">
         <button type="button" class="kakao" id="shareBtn">카카오톡 공유</button>
@@ -143,28 +243,70 @@
       </div>
     </div>
 
+    <div class="nick-bar">
+      <div class="nick-left">
+        <label for="nicknameInput">내 이름/닉네임</label>
+        <input id="nicknameInput" type="text" maxlength="16" placeholder="예: 민수(1234), 안덕용" />
+      </div>
+      <div class="nick-hint">동명이인 방지용으로 끝 4자리나 닉네임 권장 · 이 기기에 자동 저장</div>
+    </div>
+
     <div class="meta">
-      <span id="statusText">화면 준비 완료 (API_URL 연결 전)</span>
-      <span id="summaryText">사용중: 없음</span>
+      <span id="statusText">실시간 동기화 연결 중...</span>
+      <span id="summaryText">사용중: 없음 · 인원 0명</span>
     </div>
 
     <div class="grid" id="grid"></div>
 
     <div class="panel" id="panel">
-      <strong id="panelTitle">코트 이동</strong>
+      <strong id="panelTitle">코트 관리</strong>
+      <div class="panel-players" id="panelPlayers"></div>
+
+      <div class="panel-actions">
+        <button type="button" class="primary" id="joinBtn">내 이름 참여</button>
+        <button type="button" id="leaveBtn">내 이름 나가기</button>
+      </div>
+
+      <div class="add-row">
+        <input id="guestInput" type="text" maxlength="16" placeholder="인원 이름 직접 추가" />
+        <button type="button" id="addGuestBtn">+ 추가</button>
+      </div>
+
+      <div style="font-size:0.82rem;color:#94a3b8;">코트 이동 (내 이름이 있으면 내 이름만 이동)</div>
       <div class="targets" id="targets"></div>
-      <button type="button" class="danger" id="offOneBtn">이 코트 끄기 (OFF)</button>
-      <button type="button" id="closeBtn">닫기</button>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="danger" id="offOneBtn">이 코트 전체 끄기 (OFF)</button>
+        <button type="button" id="closeBtn">닫기</button>
+      </div>
     </div>
   </div>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // 필요하면 여기에 Google Apps Script 웹 앱 URL(/exec)을 넣으세요.
       const API_URL = "https://script.google.com/macros/s/AKfycbzqaYYfIDekSkHkx9zIAzSnX4vKO_qPcvfj0mV14wkjUYQiKCbqLFRJ237ah3zHUDCc/exec";
-      const LABEL = "그저테 커뮤니티 사용중";
-      let courts = Array.from({ length: 8 }, (_, i) => ({ number: i + 1, isOn: false }));
+      const NICK_KEY = "just_tennis_nickname";
+
+      let courts = Array.from({ length: 8 }, (_, i) => ({ number: i + 1, isOn: false, players: [] }));
       let selected = null;
+      let isBusy = false;
+
+      const nickInput = document.getElementById("nicknameInput");
+      nickInput.value = localStorage.getItem(NICK_KEY) || "";
+      nickInput.addEventListener("input", () => {
+        localStorage.setItem(NICK_KEY, nickInput.value.trim());
+        render();
+      });
+
+      function getMyName() {
+        return nickInput.value.trim().slice(0, 16);
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, s => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[s]));
+      }
 
       const courtSvg = `
         <svg viewBox="0 0 200 150" aria-hidden="true">
@@ -177,33 +319,61 @@
         </svg>
       `;
 
+      function normalizeCourts(list) {
+        return list.map((c, idx) => ({
+          number: Number(c.number) || idx + 1,
+          isOn: Boolean(c.isOn),
+          players: Array.isArray(c.players) ? c.players.filter(Boolean) : []
+        }));
+      }
+
       function render() {
         const grid = document.getElementById("grid");
-        const active = courts.filter(c => c.isOn).map(c => c.number + "번");
-        document.getElementById("summaryText").textContent =
-          "사용중: " + (active.length ? active.join(", ") + ` (${active.length}면)` : "없음");
+        const myName = getMyName();
+
+        const activeCourts = courts.filter(c => c.isOn);
+        const totalPlayers = courts.reduce((sum, c) => sum + c.players.length, 0);
+        document.getElementById("summaryText").textContent = activeCourts.length
+          ? `사용중: ${activeCourts.map(c => c.number + "번").join(", ")} (${activeCourts.length}면) · 인원 ${totalPlayers}명`
+          : "사용중: 없음 · 인원 0명";
 
         grid.innerHTML = "";
         courts.forEach(c => {
           const card = document.createElement("div");
           card.className = "card" + (c.isOn ? " on" : "") + (selected === c.number ? " selected" : "");
+          const countText = c.players.length ? `${c.players.length}명` : (c.isOn ? "사용중" : "0명");
+          const chips = c.players.length
+            ? `<div class="players-wrap">${c.players.map(p => `<span class="player-chip">${escapeHtml(p)}</span>`).join("")}</div>`
+            : "";
+
           card.innerHTML = `
             <div class="card-head">
               <span>${c.number}번 코트</span>
-              <span class="pill">${c.isOn ? "ON" : "OFF"}</span>
+              <span class="pill">${c.isOn ? `ON · ${countText}` : "OFF"}</span>
             </div>
             <div class="court-svg-wrap">
               ${courtSvg}
               <div class="banner ${c.isOn ? "" : "off"}">
-                <span>${c.isOn ? LABEL : "터치하여 ON"}</span>
+                <span class="status-badge">${c.isOn ? (c.players.length ? `${c.players.length}명 사용중` : "사용중 (이름 미등록)") : "터치하여 참여"}</span>
+                ${chips}
               </div>
+            </div>
+            <div class="card-foot">
+              <span class="card-foot-names">${c.players.length ? c.players.map(escapeHtml).join(", ") : (c.isOn ? "터치해서 이름 등록" : "대기중")}</span>
+              <span>#${c.number}</span>
             </div>
           `;
           card.onclick = () => {
             if (!c.isOn) {
+              if (!myName) {
+                alert("상단 '내 이름/닉네임'을 먼저 입력해 주세요.");
+                nickInput.focus();
+                return;
+              }
               c.isOn = true;
+              if (!c.players.includes(myName)) c.players.push(myName);
               selected = c.number;
-              syncPost({ action: "toggle_on", court: c.number });
+              syncPost({ action: "toggle_on", court: c.number, player: myName });
             } else {
               selected = selected === c.number ? null : c.number;
             }
@@ -218,8 +388,69 @@
           panel.classList.remove("active");
           return;
         }
+
         panel.classList.add("active");
-        document.getElementById("panelTitle").textContent = `${cur.number}번 코트 이동 / 관리`;
+        document.getElementById("panelTitle").textContent = `${cur.number}번 코트 (${cur.players.length}명 사용중)`;
+
+        const panelPlayers = document.getElementById("panelPlayers");
+        panelPlayers.innerHTML = "";
+        if (!cur.players.length) {
+          panelPlayers.innerHTML = `<span style="color:#94a3b8;">아직 등록된 플레이어가 없습니다.</span>`;
+        } else {
+          cur.players.forEach(p => {
+            const chip = document.createElement("span");
+            chip.className = "player-chip";
+            chip.innerHTML = `${escapeHtml(p)} `;
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "chip-del";
+            del.title = `${p} 빼기`;
+            del.textContent = "×";
+            del.onclick = () => {
+              cur.players = cur.players.filter(x => x !== p);
+              if (cur.players.length === 0) cur.isOn = false;
+              syncPost({ action: "leave", court: cur.number, player: p });
+              render();
+            };
+            chip.appendChild(del);
+            panelPlayers.appendChild(chip);
+          });
+        }
+
+        document.getElementById("joinBtn").onclick = () => {
+          if (!myName) {
+            alert("상단 '내 이름/닉네임'을 먼저 입력해 주세요.");
+            nickInput.focus();
+            return;
+          }
+          if (!cur.players.includes(myName)) cur.players.push(myName);
+          cur.isOn = true;
+          syncPost({ action: "join", court: cur.number, player: myName });
+          render();
+        };
+
+        document.getElementById("leaveBtn").onclick = () => {
+          if (!myName) {
+            alert("상단 '내 이름/닉네임'을 먼저 입력해 주세요.");
+            nickInput.focus();
+            return;
+          }
+          cur.players = cur.players.filter(p => p !== myName);
+          if (cur.players.length === 0) cur.isOn = false;
+          syncPost({ action: "leave", court: cur.number, player: myName });
+          render();
+        };
+
+        const guestInput = document.getElementById("guestInput");
+        document.getElementById("addGuestBtn").onclick = () => {
+          const guest = guestInput.value.trim().slice(0, 16);
+          if (!guest) { guestInput.focus(); return; }
+          if (!cur.players.includes(guest)) cur.players.push(guest);
+          cur.isOn = true;
+          guestInput.value = "";
+          syncPost({ action: "join", court: cur.number, player: guest });
+          render();
+        };
 
         const targets = document.getElementById("targets");
         targets.innerHTML = "";
@@ -230,17 +461,29 @@
           btn.textContent = `${n}번으로 이동`;
           btn.onclick = () => {
             const target = courts.find(x => x.number === n);
-            cur.isOn = false;
-            target.isOn = true;
+            if (myName && cur.players.includes(myName)) {
+              cur.players = cur.players.filter(p => p !== myName);
+              if (cur.players.length === 0) cur.isOn = false;
+              target.isOn = true;
+              if (!target.players.includes(myName)) target.players.push(myName);
+            } else {
+              const moving = cur.players.slice();
+              cur.isOn = false;
+              cur.players = [];
+              target.isOn = true;
+              moving.forEach(p => { if (!target.players.includes(p)) target.players.push(p); });
+            }
             selected = n;
-            syncPost({ action: "transfer", from: cur.number, to: n });
+            syncPost({ action: "transfer", from: cur.number, to: n, player: myName });
             render();
           };
           targets.appendChild(btn);
         }
 
         document.getElementById("offOneBtn").onclick = () => {
+          if (!confirm(`${cur.number}번 코트를 전체 OFF 할까요?`)) return;
           cur.isOn = false;
+          cur.players = [];
           selected = null;
           syncPost({ action: "toggle_off", court: cur.number });
           render();
@@ -249,6 +492,7 @@
 
       async function syncPost(payload) {
         if (!API_URL) return;
+        isBusy = true;
         try {
           const res = await fetch(API_URL, {
             method: "POST",
@@ -257,40 +501,47 @@
           });
           const data = await res.json();
           if (Array.isArray(data.courts)) {
-            courts = data.courts;
+            courts = normalizeCourts(data.courts);
             document.getElementById("statusText").textContent = "실시간 공유 중";
             render();
           }
         } catch {
           document.getElementById("statusText").textContent = "동기화 대기 중";
+        } finally {
+          isBusy = false;
         }
       }
 
       async function poll() {
-        if (!API_URL) return;
+        if (!API_URL || isBusy) return;
         try {
           const res = await fetch(`${API_URL}?_=${Date.now()}`, { cache: "no-store" });
           const data = await res.json();
           if (Array.isArray(data.courts)) {
-            courts = data.courts;
+            courts = normalizeCourts(data.courts);
             document.getElementById("statusText").textContent = "실시간 공유 중";
             render();
           }
-        } catch {}
+        } catch {
+          document.getElementById("statusText").textContent = "연결 지연 중 (자동 재시도)";
+        }
       }
 
       document.getElementById("closeBtn").onclick = () => { selected = null; render(); };
       document.getElementById("allOffBtn").onclick = () => {
-        if (!confirm("전체 코트를 OFF 할까요?")) return;
-        courts.forEach(c => (c.isOn = false));
+        if (!confirm("전체 코트와 참여 인원을 모두 OFF 할까요?")) return;
+        courts.forEach(c => { c.isOn = false; c.players = []; });
         selected = null;
         syncPost({ action: "all_off" });
         render();
       };
       document.getElementById("shareBtn").onclick = async () => {
-        const active = courts.filter(c => c.isOn).map(c => c.number + "번");
-        const msg = `[신대레포츠공원 그저테니스]\n${active.length ? active.join(", ") + " (" + LABEL + ")" : "이용 중 코트 없음"}\n${location.href}`;
-        try { await navigator.clipboard.writeText(msg); alert("복사되었습니다."); } catch { alert(msg); }
+        const active = courts.filter(c => c.isOn);
+        const lines = active.map(c =>
+          c.players.length ? `${c.number}번(${c.players.join(", ")} · ${c.players.length}명)` : `${c.number}번(사용중)`
+        );
+        const msg = `[신대레포츠공원 그저테니스]\n${lines.length ? lines.join(" / ") : "이용 중 코트 없음"}\n${location.href}`;
+        try { await navigator.clipboard.writeText(msg); alert("카카오톡 공유 문구가 복사되었습니다."); } catch { alert(msg); }
       };
 
       render();
