@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
-  <title>신대레포츠공원 그저테니스 코트 이용 프로그램</title>
+  <title>신대레포츠공원 그저테니스 코트 실시간 이용 앱</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -269,7 +269,7 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>신대레포츠공원 그저테니스 코트 이용 프로그램</h1>
+        <h1>신대레포츠공원 그저테니스 코트 실시간 이용 앱</h1>
         <p>참여 현황·대기 큐·오늘 캔볼 제출(1·3·5·9·11·13·15…) 실시간 공유</p>
       </div>
       <div class="btns">
@@ -280,8 +280,8 @@
 
     <div class="nick-bar">
       <div class="nick-left">
-        <label for="nicknameInput">내 이름/닉네임</label>
-        <input id="nicknameInput" type="text" maxlength="16" placeholder="예: 민수(1234), 안덕용" />
+        <label for="nicknameInput">내 이름/구력</label>
+        <input id="nicknameInput" type="text" maxlength="16" placeholder="예: 민수(1234), 예성/4" />
         <label for="durationSelect">기본 이용</label>
         <select id="durationSelect">
           <option value="1">1시간</option>
@@ -297,7 +297,7 @@
       <div class="wait-head">
         <label>곧 도착 / 대기 큐 (<span id="waitCount">0</span>명)</label>
         <div class="wait-controls">
-          <input id="waitEtaInput" class="wait-eta" type="text" maxlength="16" placeholder="도착 예정 (예: 19:30)" />
+          <input id="waitEtaInput" class="wait-eta" type="text" maxlength="16" placeholder="도착 예정시간(예: 19:30)" />
           <button type="button" class="sky" id="waitJoinBtn">대기 등록</button>
           <button type="button" id="waitLeaveBtn">내 대기 취소</button>
         </div>
@@ -331,7 +331,7 @@
         <select id="panelTagSelect">
           <option value="자유 이용">자유 이용</option>
           <option value="구인 중">구인 중</option>
-          <option value="4명 완료">4명 완료</option>
+          <option value="모집 완료">모집 완료</option>
           <option value="랠리(난타)">랠리(난타)</option>
         </select>
         <label for="panelDurationSelect">종료 예정 연장</label>
@@ -666,7 +666,7 @@
         }
 
         document.getElementById("joinBtn").onclick = () => {
-          if (!myName) { alert("상단 '내 이름/닉네임'을 먼저 입력해 주세요."); nickInput.focus(); return; }
+          if (!myName) { alert("상단 '내 이름/구력'을 먼저 입력해 주세요."); nickInput.focus(); return; }
           if (!cur.players.includes(myName)) {
             cur.players.push(myName);
             ensureLocalCanBall(myName);
@@ -679,7 +679,7 @@
         };
 
         document.getElementById("leaveBtn").onclick = () => {
-          if (!myName) { alert("상단 '내 이름/닉네임'을 먼저 입력해 주세요."); nickInput.focus(); return; }
+          if (!myName) { alert("상단 '내 이름/구력'을 먼저 입력해 주세요."); nickInput.focus(); return; }
           cur.players = cur.players.filter(p => p !== myName);
           if (cur.players.length === 0) { cur.isOn = false; cur.startedAt = null; cur.endAt = null; }
           syncPost({ action: "leave", court: cur.number, player: myName });
@@ -737,7 +737,7 @@
 
       document.getElementById("waitJoinBtn").onclick = () => {
         const myName = getMyName();
-        if (!myName) { alert("상단 '내 이름/닉네임'을 먼저 입력해 주세요."); nickInput.focus(); return; }
+        if (!myName) { alert("상단 '내 이름/구력'을 먼저 입력해 주세요."); nickInput.focus(); return; }
         const eta = document.getElementById("waitEtaInput").value.trim().slice(0, 16);
         const existing = waitlist.find(w => w.name === myName);
         if (existing) existing.eta = eta; else waitlist.push({ name: myName, eta });
@@ -748,7 +748,7 @@
 
       document.getElementById("waitLeaveBtn").onclick = () => {
         const myName = getMyName();
-        if (!myName) { alert("상단 '내 이름/닉네임'을 먼저 입력해 주세요."); nickInput.focus(); return; }
+        if (!myName) { alert("상단 '내 이름/구력'을 먼저 입력해 주세요."); nickInput.focus(); return; }
         waitlist = waitlist.filter(w => w.name !== myName);
         syncPost({ action: "wait_leave", player: myName, target: myName });
         renderWaitlist();
