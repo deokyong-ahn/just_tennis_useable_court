@@ -42,6 +42,7 @@
     button:hover { opacity: 0.92; }
     .kakao { background: #fee500; color: #111827; }
     .danger { background: #dc2626; color: #fff; }
+    .warn-exit { background: #f59e0b; color: #111827; }
     .primary { background: #10b981; color: #022c22; }
     .sky { background: #0284c7; color: #fff; }
 
@@ -73,6 +74,9 @@
     }
     .nick-left, .wait-controls {
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 240px;
+    }
+    .nick-actions {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     }
     label { font-size: 0.85rem; font-weight: 700; color: #38bdf8; white-space: nowrap; }
     input[type="text"] {
@@ -234,7 +238,10 @@
             <option value="3">3시간</option>
           </select>
         </div>
-        <div class="nick-hint">참여 시 이름 뒤에 NTRP가 자동 표시됩니다 · 4시간 미갱신 자동 OFF</div>
+        <div class="nick-actions">
+          <button type="button" class="warn-exit" id="quickExitBtn">코트 떠나기(퇴장)</button>
+          <span class="nick-hint">참여 시 NTRP 자동 표기 · 4시간 미갱신 자동 OFF</span>
+        </div>
       </div>
 
       <div class="wait-box">
@@ -266,7 +273,7 @@
         <div class="panel-players" id="panelPlayers"></div>
         <div class="row-group">
           <button type="button" class="primary" id="joinBtn">내 이름 참여</button>
-          <button type="button" id="leaveBtn">내 이름 나가기</button>
+          <button type="button" class="warn-exit" id="leaveBtn">코트 떠나기(퇴장)</button>
           <input id="guestInput" type="text" maxlength="16" placeholder="인원 이름 직접 추가" />
           <button type="button" id="addGuestBtn">+ 추가</button>
         </div>
@@ -613,6 +620,36 @@
         render();
       }
 
+      async function leaveCourtsByIdentity(courtList) {
+        const rawNick = nickInput.value.trim();
+        if (!rawNick) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
+        const curNtrp = ntrpSelect.value;
+
+        const jobs = [];
+        courtList.forEach(court => {
+          const matched = court.players.filter(p => isSameIdentity(p, rawNick, curNtrp));
+          if (!matched.length) return;
+          court.players = court.players.filter(p => !matched.includes(p));
+          court.updatedAt = new Date().toISOString();
+          if (court.players.length === 0) {
+            court.isOn = false;
+            court.startedAt = null;
+            court.endAt = null;
+          }
+          matched.forEach(targetName => jobs.push({ courtNumber: court.number, targetName }));
+        });
+
+        if (!jobs.length) {
+          alert("코트 명단에서 내 이름을 찾지 못했습니다.");
+          return;
+        }
+
+        render();
+        for (const job of jobs) {
+          await syncPost({ action: "leave", court: job.courtNumber, player: job.targetName });
+        }
+      }
+
       function renderWaitlist() {
         document.getElementById("waitCount").textContent = waitlist.length;
         const box = document.getElementById("waitList");
@@ -657,7 +694,17 @@
 
         const grid = document.getElementById("grid");
         const myName = getMyName();
+        const rawNick = nickInput.value.trim();
+        const curNtrp = ntrpSelect.value;
         const defaultHours = Number(document.getElementById("durationSelect").value) || 2;
+
+        const quickExitBtn = document.getElementById("quickExitBtn");
+        const myActiveCourts = courts.filter(c => c.isOn && c.players.some(p => isSameIdentity(p, rawNick, curNtrp)));
+        quickExitBtn.textContent = myActiveCourts.length
+          ? `코트 떠나기(퇴장) · ${myActiveCourts.map(c => c.number + "번").join(",")}`
+          : "코트 떠나기(퇴장)";
+        quickExitBtn.disabled = !rawNick || myActiveCourts.length === 0;
+        quickExitBtn.style.opacity = quickExitBtn.disabled ? "0.5" : "1";
 
         const activeCourts = courts.filter(c => c.isOn);
         const totalPlayers = courts.reduce((sum, c) => sum + c.players.length, 0);
@@ -780,15 +827,7 @@
         };
 
         document.getElementById("leaveBtn").onclick = () => {
-          const rawNick = nickInput.value.trim();
-          if (!rawNick) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
-          const curNtrp = ntrpSelect.value;
-          const targetsToLeave = cur.players.filter(p => isSameIdentity(p, rawNick, curNtrp));
-          if (!targetsToLeave.length) { alert("이 코트 명단에서 내 이름을 찾지 못했습니다."); return; }
-          cur.players = cur.players.filter(p => !targetsToLeave.includes(p));
-          if (cur.players.length === 0) { cur.isOn = false; cur.startedAt = null; cur.endAt = null; }
-          targetsToLeave.forEach(targetName => syncPost({ action: "leave", court: cur.number, player: targetName }));
-          render();
+          leaveCourtsByIdentity([cur]);
         };
 
         const guestInput = document.getElementById("guestInput");
@@ -839,6 +878,16 @@
           render();
         };
       }
+
+      document.getElementById("quickExitBtn").onclick = () => {
+        const rawNick = nickInput.value.trim();
+        if (!rawNick) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
+        const curNtrp = ntrpSelect.value;
+        const targets = courts.filter(c => c.isOn && c.players.some(p => isSameIdentity(p, rawNick, curNtrp)));
+        if (!targets.length) { alert("현재 참여 중인 코트가 없습니다."); return; }
+        if (!confirm(`${targets.map(c => c.number + "번").join(", ")} 코트에서 떠나기(퇴장) 처리할까요?`)) return;
+        leaveCourtsByIdentity(targets);
+      };
 
       document.getElementById("waitJoinBtn").onclick = () => {
         const myName = getMyName();
