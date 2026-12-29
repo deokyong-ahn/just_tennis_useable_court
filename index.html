@@ -357,7 +357,7 @@
       <div class="nick-bar">
         <div class="nick-left">
           <label for="nicknameInput">내 이름</label>
-          <input id="nicknameInput" type="text" maxlength="11" placeholder="예: 민수(1234)" />
+          <input id="nicknameInput" type="text" maxlength="11" placeholder="예: 철수(생년)" />
           <label for="ntrpSelect">NTRP</label>
           <select id="ntrpSelect">
             <option value="">미표기</option>
@@ -442,7 +442,7 @@
       <div class="canball-box">
         <div class="canball-head">
           <label>오늘 캔볼 제출 체크 (1 · 3 · 5 · 9 · 11 · 13 · 15… 순)</label>
-          <span class="nick-hint">노란 테두리 = 도달 회차 · 초록 = 제출 완료 (터치로 토글)</span>
+          <span class="nick-hint">노란 테두리 = 도달 회차 · 초록 = 제출 완료 · 삭제는 관리자 PIN 필요</span>
         </div>
         <div style="overflow-x:auto;">
           <table class="cb-table">
@@ -451,6 +451,7 @@
                 <th>플레이어</th>
                 <th>참여</th>
                 <th>캔볼 제출 회차</th>
+                <th style="width:60px;">관리</th>
               </tr>
             </thead>
             <tbody id="canballBody"></tbody>
@@ -476,7 +477,7 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const API_URL = "https://script.google.com/macros/s/AKfycbzdVVAhcn7zj2ulAU296FO9O7oH8YJke2xZNtExPPQHq6ZXwpthV5nDqr5LKwiebsR8/exec";
+      const API_URL = "https://script.google.com/macros/s/AKfycbzqaYYfIDekSkHkx9zIAzSnX4vKO_qPcvfj0mV14wkjUYQiKCbqLFRJ237ah3zHUDCc/exec";
       const NICK_KEY = "just_tennis_nickname";
       const NTRP_KEY = "just_tennis_ntrp";
       const TAGS = ["자유 이용", "구인 중", "4명 완료", "랠리(난타)"];
@@ -698,7 +699,7 @@
 
         tbody.innerHTML = "";
         if (!names.length) {
-          tbody.innerHTML = `<tr><td colspan="3" style="color:#94a3b8;">오늘 기록된 참여자가 없습니다.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="4" style="color:#94a3b8;">오늘 기록된 참여자가 없습니다.</td></tr>`;
           return;
         }
 
@@ -733,6 +734,26 @@
           });
 
           tr.appendChild(td);
+
+          // 관리자 PIN 삭제 버튼
+          const tdAdmin = document.createElement("td");
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "cb-btn";
+          delBtn.style.color = "#fca5a5";
+          delBtn.textContent = "삭제";
+          delBtn.onclick = () => {
+            const pin = prompt(`"${name}" 기록을 캔볼 명단에서 삭제할까요?\n관리자 PIN 번호를 입력하세요.`);
+            if (pin === null) return;
+            if (!pin.trim()) {
+              alert("PIN 번호를 입력해 주세요.");
+              return;
+            }
+            syncPost({ action: "delete_canball", player: "관리자", target: name, pin: pin.trim() });
+          };
+          tdAdmin.appendChild(delBtn);
+          tr.appendChild(tdAdmin);
+
           tbody.appendChild(tr);
         });
       }
@@ -996,7 +1017,11 @@
             body: JSON.stringify(payload)
           });
           const data = JSON.parse(await res.text());
-          if (data.error) { document.getElementById("statusText").textContent = "서버 오류: " + data.error; return; }
+          if (data.error) {
+            document.getElementById("statusText").textContent = "서버 오류: " + data.error;
+            alert(data.error);
+            return;
+          }
           applyServerData(data);
           document.getElementById("statusText").textContent = "실시간 공유 중";
           render();
