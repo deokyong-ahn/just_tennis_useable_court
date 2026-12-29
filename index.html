@@ -45,12 +45,7 @@
     .primary { background: #10b981; color: #022c22; }
     .sky { background: #0284c7; color: #fff; }
 
-    /* 탭 네비게이션 */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .tabs { display: flex; gap: 8px; margin-top: 12px; }
     .tab-btn {
       flex: 1;
       background: #121c30;
@@ -60,11 +55,7 @@
       border-radius: 11px;
       font-size: 0.9rem;
     }
-    .tab-btn.active {
-      background: #064e3b;
-      border-color: #34d399;
-      color: #ecfdf5;
-    }
+    .tab-btn.active { background: #064e3b; border-color: #34d399; color: #ecfdf5; }
     .page { display: none; }
     .page.active { display: block; }
 
@@ -81,191 +72,96 @@
       gap: 10px;
     }
     .nick-left, .wait-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      flex: 1;
-      min-width: 240px;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 240px;
     }
     label { font-size: 0.85rem; font-weight: 700; color: #38bdf8; white-space: nowrap; }
     input[type="text"] {
-      background: #0b1220;
-      border: 1px solid #334155;
-      color: #f8fafc;
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.88rem;
+      background: #0b1220; border: 1px solid #334155; color: #f8fafc;
+      border-radius: 8px; padding: 7px 10px; font-size: 0.88rem;
     }
     .nick-left input { flex: 1; max-width: 170px; }
     .wait-eta { width: 125px; }
     .nick-hint { font-size: 0.78rem; color: #94a3b8; }
     .wait-box, .canball-box, .ntrp-box {
-      border-color: rgba(148, 163, 184, 0.28);
-      flex-direction: column;
-      align-items: stretch;
+      border-color: rgba(148, 163, 184, 0.28); flex-direction: column; align-items: stretch;
     }
     .wait-head, .canball-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
     .wait-list { display: flex; flex-wrap: wrap; gap: 6px; min-height: 26px; align-items: center; }
     .log-bar {
-      margin-top: 10px;
-      background: rgba(15, 23, 42, 0.85);
-      border-left: 3px solid #34d399;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+      margin-top: 10px; background: rgba(15, 23, 42, 0.85); border-left: 3px solid #34d399;
+      border-radius: 8px; padding: 8px 12px; font-size: 0.82rem; color: #cbd5e1;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     }
     .meta {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      margin: 10px 2px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+      font-size: 0.84rem; color: #cbd5e1; margin: 10px 2px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .card {
-      background: #121c30;
-      border: 2px solid #334155;
-      border-radius: 14px;
-      padding: 10px;
-      cursor: pointer;
+      background: #121c30; border: 2px solid #334155; border-radius: 14px; padding: 10px; cursor: pointer;
     }
     .card.on {
-      background: #064e3b;
-      border-color: #34d399;
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+      background: #064e3b; border-color: #34d399; box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
     }
     .card.selected { outline: 3px solid #38bdf8; }
     .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      margin-bottom: 6px;
+      display: flex; justify-content: space-between; align-items: center; gap: 4px;
+      font-size: 0.9rem; font-weight: 800; margin-bottom: 6px;
     }
     .pill {
-      font-size: 0.7rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.72);
-      color: #cbd5e1;
-      white-space: nowrap;
+      font-size: 0.7rem; padding: 2px 7px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72); color: #cbd5e1; white-space: nowrap;
     }
     .card.on .pill { background: #ecfdf5; color: #065f46; }
     .tag-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 4px;
-      margin-bottom: 6px;
-      min-height: 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 4px;
+      margin-bottom: 6px; min-height: 20px;
     }
     .tag-badge {
-      font-size: 0.69rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #bae6fd;
+      font-size: 0.69rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.45); color: #bae6fd;
     }
     .time-badge { font-size: 0.69rem; color: #d1fae5; white-space: nowrap; }
     .court-svg-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #1e3a5f;
+      position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px;
+      overflow: hidden; background: #1e3a5f;
     }
     .card.on .court-svg-wrap { background: #047857; }
     .court-svg-wrap svg { width: 100%; height: 100%; display: block; }
     .banner {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 6px;
-      text-align: center;
-      pointer-events: none;
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px; padding: 6px;
+      text-align: center; pointer-events: none;
     }
     .banner .status-badge {
-      background: rgba(2, 44, 34, 0.92);
-      border: 1px solid #6ee7b7;
-      color: #ecfdf5;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 7px;
+      background: rgba(2, 44, 34, 0.92); border: 1px solid #6ee7b7; color: #ecfdf5;
+      font-size: 0.74rem; font-weight: 800; padding: 3px 8px; border-radius: 7px;
     }
     .banner.off .status-badge {
-      background: rgba(15, 23, 42, 0.72);
-      border-color: rgba(148, 163, 184, 0.45);
-      color: #e2e8f0;
-      font-weight: 600;
+      background: rgba(15, 23, 42, 0.72); border-color: rgba(148, 163, 184, 0.45);
+      color: #e2e8f0; font-weight: 600;
     }
     .players-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; max-width: 96%; }
     .player-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #f8fafc;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
     }
     .chip-del {
-      background: transparent;
-      color: #fca5a5;
-      border: 0;
-      padding: 0 2px;
-      font-size: 0.85rem;
-      line-height: 1;
-      cursor: pointer;
+      background: transparent; color: #fca5a5; border: 0; padding: 0 2px;
+      font-size: 0.85rem; line-height: 1; cursor: pointer;
     }
     .card-foot {
-      margin-top: 8px;
-      font-size: 0.75rem;
-      color: #cbd5e1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
+      margin-top: 8px; font-size: 0.75rem; color: #cbd5e1;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
     }
     .card-foot-names { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .panel {
-      margin-top: 14px;
-      background: #121c30;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 14px;
-      padding: 14px;
-      display: none;
+      margin-top: 14px; background: #121c30; border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px; padding: 14px; display: none;
     }
     .panel.active { display: block; }
     .panel-players { margin: 8px 0 12px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.85rem; }
@@ -273,64 +169,22 @@
     .targets { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
     .cb-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 6px; }
     .cb-table th, .cb-table td {
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-      padding: 7px 6px;
-      text-align: left;
-      vertical-align: middle;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16); padding: 7px 6px; text-align: left; vertical-align: middle;
     }
-    .cb-btn {
-      padding: 4px 8px;
-      font-size: 0.75rem;
-      border-radius: 7px;
-      background: #1e293b;
-      color: #cbd5e1;
-    }
+    .cb-btn { padding: 4px 8px; font-size: 0.75rem; border-radius: 7px; background: #1e293b; color: #cbd5e1; }
     .cb-btn.due { border: 1px solid #f59e0b; color: #fde68a; }
     .cb-btn.done { background: #10b981; color: #022c22; }
-
-    /* NTRP 카드 스타일 */
-    .ntrp-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
+    .ntrp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
     @media (max-width: 720px) { .ntrp-grid { grid-template-columns: 1fr; } }
     .ntrp-card {
-      background: #0b1220;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
+      background: #0b1220; border: 1px solid #334155; border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
     }
-    .ntrp-card.mine {
-      border-color: #34d399;
-      background: rgba(6, 78, 59, 0.35);
-    }
-    .ntrp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .ntrp-level {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #38bdf8;
-    }
-    .ntrp-desc {
-      margin: 0;
-      font-size: 0.84rem;
-      line-height: 1.5;
-      color: #e2e8f0;
-    }
-    .ntrp-tip {
-      font-size: 0.76rem;
-      color: #94a3b8;
-    }
+    .ntrp-card.mine { border-color: #34d399; background: rgba(6, 78, 59, 0.35); }
+    .ntrp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .ntrp-level { font-size: 1rem; font-weight: 800; color: #38bdf8; }
+    .ntrp-desc { margin: 0; font-size: 0.84rem; line-height: 1.5; color: #e2e8f0; }
+    .ntrp-tip { font-size: 0.76rem; color: #94a3b8; }
   </style>
 </head>
 <body>
@@ -346,13 +200,11 @@
       </div>
     </div>
 
-    <!-- 페이지 분리 탭 -->
     <div class="tabs">
       <button type="button" class="tab-btn active" data-tab="courtPage">코트 현황판</button>
       <button type="button" class="tab-btn" data-tab="ntrpPage">NTRP 기준표 (내 실력 설정)</button>
     </div>
 
-    <!-- 1. 메인 코트 현황판 페이지 -->
     <div id="courtPage" class="page active">
       <div class="nick-bar">
         <div class="nick-left">
@@ -460,7 +312,6 @@
       </div>
     </div>
 
-    <!-- 2. 별도 NTRP 기준표 페이지 -->
     <div id="ntrpPage" class="page">
       <div class="ntrp-box">
         <div class="canball-head">
@@ -484,57 +335,16 @@
       const BASE_STEPS = [1, 3, 5, 9];
 
       const NTRP_DATA = [
-        {
-          level: "1.5",
-          title: "입문 초기",
-          desc: "테니스를 막 시작해 폼과 스윙을 익히는 단계입니다. 짧은 거리에서 몇 번 정도 공을 주고받을 수 있습니다.",
-          tip: "추천: 초보 랠리, 레슨 코트"
-        },
-        {
-          level: "2.0",
-          title: "기초 랠리",
-          desc: "기본 스트로크(포핸드/백핸드)는 알지만 방향 조절과 일관성이 부족합니다. 느린 공 위주로 랠리가 이어집니다.",
-          tip: "추천: 구인 중(입문/초급), 랠리 위주"
-        },
-        {
-          level: "2.5",
-          title: "초급 (게임 진입)",
-          desc: "느린 랠리는 꾸준히 이어가고 공이 올 위치를 어느 정도 예측합니다. 복식 포지션과 기본 규칙을 이해하고 게임을 시작할 수 있습니다.",
-          tip: "추천: 초급 복식 게임"
-        },
-        {
-          level: "3.0",
-          title: "초중급",
-          desc: "중간 속도의 포핸드 샷을 안정적으로 넘기지만 깊은 공이나 강한 샷에는 아직 실수가 있습니다. 기본적인 네트 플레이가 가능합니다.",
-          tip: "추천: 동호회 일반 게임(가장 많은 구간)"
-        },
-        {
-          level: "3.5",
-          title: "중급",
-          desc: "방향 조절과 일관성이 좋아지고, 서브·리턴·발리가 안정적입니다. 복식에서 네트 대시와 파트너 커버가 자연스럽습니다.",
-          tip: "추천: 중급 복식 / 실전 게임"
-        },
-        {
-          level: "4.0",
-          title: "중상급",
-          desc: "포핸드·백핸드 모두 신뢰할 수 있는 샷을 구사하며, 스핀과 깊이를 조절합니다. 상대 약점을 공략하고 팀워크로 득점합니다.",
-          tip: "추천: 상급 매치 / 대회 준비반"
-        },
-        {
-          level: "4.5",
-          title: "상급",
-          desc: "강한 파워와 스핀을 안정적으로 다루며, 경기 중 전략과 페이스 조절이 뛰어납니다. 첫 서브가 위협적입니다.",
-          tip: "추천: 오픈부 / 상급 교류전"
-        },
-        {
-          level: "5.0+",
-          title: "최상급 / 선수급",
-          desc: "뛰어난 샷 완성도와 경기 운영 능력을 갖추었으며, 위기 상황에서도 일관된 퍼포먼스를 냅니다.",
-          tip: "추천: 상급 단식/복식 매치"
-        }
+        { level: "1.5", title: "입문 초기", desc: "테니스를 막 시작해 폼과 스윙을 익히는 단계입니다. 짧은 거리에서 몇 번 정도 공을 주고받을 수 있습니다.", tip: "추천: 초보 랠리, 레슨 코트" },
+        { level: "2.0", title: "기초 랠리", desc: "기본 스트로크(포핸드/백핸드)는 알지만 방향 조절과 일관성이 부족합니다. 느린 공 위주로 랠리가 이어집니다.", tip: "추천: 구인 중(입문/초급), 랠리 위주" },
+        { level: "2.5", title: "초급 (게임 진입)", desc: "느린 랠리는 꾸준히 이어가고 공이 올 위치를 어느 정도 예측합니다. 복식 포지션과 기본 규칙을 이해하고 게임을 시작할 수 있습니다.", tip: "추천: 초급 복식 게임" },
+        { level: "3.0", title: "초중급", desc: "중간 속도의 포핸드 샷을 안정적으로 넘기지만 깊은 공이나 강한 샷에는 아직 실수가 있습니다. 기본적인 네트 플레이가 가능합니다.", tip: "추천: 동호회 일반 게임(가장 많은 구간)" },
+        { level: "3.5", title: "중급", desc: "방향 조절과 일관성이 좋아지고, 서브·리턴·발리가 안정적입니다. 복식에서 네트 대시와 파트너 커버가 자연스럽습니다.", tip: "추천: 중급 복식 / 실전 게임" },
+        { level: "4.0", title: "중상급", desc: "포핸드·백핸드 모두 신뢰할 수 있는 샷을 구사하며, 스핀과 깊이를 조절합니다. 상대 약점을 공략하고 팀워크로 득점합니다.", tip: "추천: 상급 매치 / 대회 준비반" },
+        { level: "4.5", title: "상급", desc: "강한 파워와 스핀을 안정적으로 다루며, 경기 중 전략과 페이스 조절이 뛰어납니다. 첫 서브가 위협적입니다.", tip: "추천: 오픈부 / 상급 교류전" },
+        { level: "5.0+", title: "최상급 / 선수급", desc: "뛰어난 샷 완성도와 경기 운영 능력을 갖추었으며, 위기 상황에서도 일관된 퍼포먼스를 냅니다.", tip: "추천: 상급 단식/복식 매치" }
       ];
 
-      // 탭 전환
       const tabBtns = document.querySelectorAll(".tab-btn");
       const pages = document.querySelectorAll(".page");
       function openTab(tabId) {
@@ -551,8 +361,10 @@
       let canBall = { date: "", counts: {}, submitted: {} };
       let lastLog = "대기 중";
       let selected = null;
+      let activePostCount = 0;
       let isBusy = false;
       let lastMutationAt = 0;
+      let mutationSeq = 0;
 
       const nickInput = document.getElementById("nicknameInput");
       const ntrpSelect = document.getElementById("ntrpSelect");
@@ -578,9 +390,7 @@
           card.className = "ntrp-card" + (cur === item.level ? " mine" : "");
           card.innerHTML = `
             <div>
-              <div class="ntrp-top">
-                <span class="ntrp-level">NTRP ${item.level} · ${item.title}</span>
-              </div>
+              <div class="ntrp-top"><span class="ntrp-level">NTRP ${item.level} · ${item.title}</span></div>
               <p class="ntrp-desc" style="margin-top:6px;">${item.desc}</p>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -600,7 +410,6 @@
         });
       }
 
-      // 16자 제한 안에 NTRP 포함 (예: 민수(1234)/3.0)
       function getMyName() {
         const raw = nickInput.value.trim();
         if (!raw) return "";
@@ -609,6 +418,16 @@
         const suffix = `/${ntrp}`;
         const maxBase = Math.max(1, 16 - suffix.length);
         return `${raw.slice(0, maxBase)}${suffix}`;
+      }
+
+      function isSameIdentity(playerName, rawNick, currentNtrp) {
+        if (!playerName || !rawNick) return false;
+        const trimmed = playerName.trim();
+        const base = rawNick.trim();
+        if (trimmed === base) return true;
+        if (currentNtrp && trimmed === `${base}/${currentNtrp}`) return true;
+        const match = trimmed.match(/^(.+)\/(1\.5|2\.0|2\.5|3\.0|3\.5|4\.0|4\.5|5\.0\+)$/);
+        return Boolean(match && match[1].trim() === base);
       }
 
       function escapeHtml(str) {
@@ -712,9 +531,7 @@
           tr.innerHTML = `<td><strong>${escapeHtml(name)}</strong></td><td>${cnt}회</td>`;
 
           const td = document.createElement("td");
-          td.style.display = "flex";
-          td.style.flexWrap = "wrap";
-          td.style.gap = "5px";
+          td.style.display = "flex"; td.style.flexWrap = "wrap"; td.style.gap = "5px";
 
           steps.forEach(step => {
             const done = Boolean(sub[String(step)]);
@@ -732,28 +549,19 @@
             };
             td.appendChild(btn);
           });
-
           tr.appendChild(td);
 
-          // 관리자 PIN 삭제 버튼
           const tdAdmin = document.createElement("td");
           const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "cb-btn";
-          delBtn.style.color = "#fca5a5";
-          delBtn.textContent = "삭제";
+          delBtn.type = "button"; delBtn.className = "cb-btn"; delBtn.style.color = "#fca5a5"; delBtn.textContent = "삭제";
           delBtn.onclick = () => {
             const pin = prompt(`"${name}" 기록을 캔볼 명단에서 삭제할까요?\n관리자 PIN 번호를 입력하세요.`);
             if (pin === null) return;
-            if (!pin.trim()) {
-              alert("PIN 번호를 입력해 주세요.");
-              return;
-            }
+            if (!pin.trim()) { alert("PIN 번호를 입력해 주세요."); return; }
             syncPost({ action: "delete_canball", player: "관리자", target: name, pin: pin.trim() });
           };
           tdAdmin.appendChild(delBtn);
           tr.appendChild(tdAdmin);
-
           tbody.appendChild(tr);
         });
       }
@@ -771,9 +579,7 @@
           chip.className = "player-chip";
           chip.innerHTML = `${escapeHtml(w.name)}${w.eta ? ` · ${escapeHtml(w.eta)}` : ""} `;
           const del = document.createElement("button");
-          del.type = "button";
-          del.className = "chip-del";
-          del.textContent = "×";
+          del.type = "button"; del.className = "chip-del"; del.textContent = "×";
           del.onclick = () => {
             waitlist = waitlist.filter(item => item.name !== w.name);
             syncPost({ action: "wait_leave", player: getMyName(), target: w.name });
@@ -913,22 +719,15 @@
           render();
         };
 
-        // NTRP 변경·제거 시에도 내 이름을 안전하게 찾아 퇴장
         document.getElementById("leaveBtn").onclick = () => {
           const rawNick = nickInput.value.trim();
           if (!rawNick) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
-          const candidates = Array.from(new Set([myName, rawNick].filter(Boolean)));
-          const matched = cur.players.filter(p =>
-            candidates.includes(p) || p.startsWith(rawNick + "/")
-          );
-          const targetsToLeave = matched.length ? matched : candidates;
-
+          const curNtrp = ntrpSelect.value;
+          const targetsToLeave = cur.players.filter(p => isSameIdentity(p, rawNick, curNtrp));
+          if (!targetsToLeave.length) { alert("이 코트 명단에서 내 이름을 찾지 못했습니다."); return; }
           cur.players = cur.players.filter(p => !targetsToLeave.includes(p));
           if (cur.players.length === 0) { cur.isOn = false; cur.startedAt = null; cur.endAt = null; }
-
-          targetsToLeave.forEach(targetName => {
-            syncPost({ action: "leave", court: cur.number, player: targetName });
-          });
+          targetsToLeave.forEach(targetName => syncPost({ action: "leave", court: cur.number, player: targetName }));
           render();
         };
 
@@ -995,20 +794,20 @@
       document.getElementById("waitLeaveBtn").onclick = () => {
         const rawNick = nickInput.value.trim();
         if (!rawNick) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
-        const myName = getMyName();
-        const candidates = Array.from(new Set([myName, rawNick].filter(Boolean)));
-        const matched = waitlist
-          .map(w => w.name)
-          .filter(name => candidates.includes(name) || name.startsWith(rawNick + "/"));
-        const targets = matched.length ? matched : [myName];
+        const curNtrp = ntrpSelect.value;
+        const targets = waitlist.map(w => w.name).filter(name => isSameIdentity(name, rawNick, curNtrp));
+        if (!targets.length) { alert("대기 큐에서 내 이름을 찾지 못했습니다."); return; }
         waitlist = waitlist.filter(w => !targets.includes(w.name));
-        targets.forEach(t => syncPost({ action: "wait_leave", player: myName, target: t }));
+        targets.forEach(t => syncPost({ action: "wait_leave", player: getMyName(), target: t }));
         renderWaitlist();
       };
 
       async function syncPost(payload) {
         if (!API_URL) return;
-        isBusy = true; lastMutationAt = Date.now();
+        const seq = ++mutationSeq;
+        activePostCount += 1;
+        isBusy = true;
+        lastMutationAt = Date.now();
         document.getElementById("statusText").textContent = "반영 중...";
         try {
           const res = await fetch(API_URL, {
@@ -1022,21 +821,26 @@
             alert(data.error);
             return;
           }
-          applyServerData(data);
-          document.getElementById("statusText").textContent = "실시간 공유 중";
-          render();
+          if (seq === mutationSeq) {
+            applyServerData(data);
+            document.getElementById("statusText").textContent = "실시간 공유 중";
+            render();
+          }
         } catch {
           document.getElementById("statusText").textContent = "동기화 실패 (재시도 예정)";
         } finally {
-          isBusy = false;
+          activePostCount = Math.max(0, activePostCount - 1);
+          isBusy = activePostCount > 0;
         }
       }
 
       async function poll() {
         if (!API_URL || isBusy || Date.now() - lastMutationAt < 1500) return;
+        const seqAtStart = mutationSeq;
         try {
           const res = await fetch(`${API_URL}?_=${Date.now()}`, { cache: "no-store" });
           const data = await res.json();
+          if (seqAtStart !== mutationSeq || isBusy) return;
           applyServerData(data);
           document.getElementById("statusText").textContent = "실시간 공유 중";
           render();
