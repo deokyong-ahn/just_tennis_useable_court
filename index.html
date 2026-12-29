@@ -150,6 +150,10 @@
       background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(255, 255, 255, 0.25);
       color: #f8fafc; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
     }
+    .chip-join {
+      background: #10b981; color: #022c22; border: 0; padding: 1px 6px;
+      border-radius: 999px; font-size: 0.68rem; font-weight: 800; cursor: pointer; line-height: 1.3;
+    }
     .chip-del {
       background: transparent; color: #fca5a5; border: 0; padding: 0 2px;
       font-size: 0.85rem; line-height: 1; cursor: pointer;
@@ -554,16 +558,59 @@
           const tdAdmin = document.createElement("td");
           const delBtn = document.createElement("button");
           delBtn.type = "button"; delBtn.className = "cb-btn"; delBtn.style.color = "#fca5a5"; delBtn.textContent = "삭제";
-          delBtn.onclick = () => {
+          delBtn.onclick = async () => {
             const pin = prompt(`"${name}" 기록을 캔볼 명단에서 삭제할까요?\n관리자 PIN 번호를 입력하세요.`);
             if (pin === null) return;
             if (!pin.trim()) { alert("PIN 번호를 입력해 주세요."); return; }
-            syncPost({ action: "delete_canball", player: "관리자", target: name, pin: pin.trim() });
+            await syncPost({ action: "delete_canball", player: "관리자", target: name, pin: pin.trim() });
           };
           tdAdmin.appendChild(delBtn);
           tr.appendChild(tdAdmin);
           tbody.appendChild(tr);
         });
+      }
+
+      function getTargetCourtForPromote() {
+        if (selected) {
+          const sel = courts.find(c => c.number === selected);
+          if (sel) return sel;
+        }
+        return courts.find(c => c.isOn) || courts[0];
+      }
+
+      function promoteWaitPlayerToCourt(waitItem) {
+        const name = waitItem && waitItem.name;
+        if (!name) return;
+        const target = getTargetCourtForPromote();
+        if (!target) return;
+
+        const defaultHours = Number(document.getElementById("durationSelect").value) || 2;
+        const nowIso = new Date().toISOString();
+
+        if (!confirm(`대기 중인 "${name}" 님을 ${target.number}번 코트에 참여 처리할까요?`)) return;
+
+        if (!target.isOn || !target.startedAt) {
+          target.startedAt = nowIso;
+          target.endAt = new Date(Date.now() + defaultHours * 3600000).toISOString();
+        }
+        target.isOn = true;
+        target.updatedAt = nowIso;
+        if (!target.players.includes(name)) {
+          target.players.push(name);
+          ensureLocalCanBall(name);
+          canBall.counts[name] += 1;
+        }
+        waitlist = waitlist.filter(w => w.name !== name);
+        selected = target.number;
+
+        syncPost({
+          action: "join",
+          court: target.number,
+          player: name,
+          tag: target.tag,
+          durationHours: defaultHours
+        });
+        render();
       }
 
       function renderWaitlist() {
@@ -578,13 +625,26 @@
           const chip = document.createElement("span");
           chip.className = "player-chip";
           chip.innerHTML = `${escapeHtml(w.name)}${w.eta ? ` · ${escapeHtml(w.eta)}` : ""} `;
+
+          const joinChipBtn = document.createElement("button");
+          joinChipBtn.type = "button";
+          joinChipBtn.className = "chip-join";
+          joinChipBtn.textContent = "참여";
+          joinChipBtn.title = "선택된 코트(또는 진행 코트)에 참여 처리";
+          joinChipBtn.onclick = (e) => {
+            e.stopPropagation();
+            promoteWaitPlayerToCourt(w);
+          };
+
           const del = document.createElement("button");
           del.type = "button"; del.className = "chip-del"; del.textContent = "×";
-          del.onclick = () => {
+          del.onclick = (e) => {
+            e.stopPropagation();
             waitlist = waitlist.filter(item => item.name !== w.name);
             syncPost({ action: "wait_leave", player: getMyName(), target: w.name });
             renderWaitlist();
           };
+          chip.appendChild(joinChipBtn);
           chip.appendChild(del);
           box.appendChild(chip);
         });
