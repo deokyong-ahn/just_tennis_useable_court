@@ -420,7 +420,7 @@
             <option value="자유 이용">자유 이용</option>
             <option value="구인 중">구인 중</option>
             <option value="4명 완료">4명 완료</option>
-            <option value="랠리">랠리</option>
+            <option value="랠리(난타)">랠리(난타)</option>
           </select>
           <label for="panelDurationSelect">종료 예정 연장</label>
           <select id="panelDurationSelect">
@@ -479,7 +479,7 @@
       const API_URL = "https://script.google.com/macros/s/AKfycbzdVVAhcn7zj2ulAU296FO9O7oH8YJke2xZNtExPPQHq6ZXwpthV5nDqr5LKwiebsR8/exec";
       const NICK_KEY = "just_tennis_nickname";
       const NTRP_KEY = "just_tennis_ntrp";
-      const TAGS = ["자유 이용", "구인 중", "4명 완료", "랠리"];
+      const TAGS = ["자유 이용", "구인 중", "4명 완료", "랠리(난타)"];
       const BASE_STEPS = [1, 3, 5, 9];
 
       const NTRP_DATA = [
@@ -892,11 +892,22 @@
           render();
         };
 
+        // NTRP 변경·제거 시에도 내 이름을 안전하게 찾아 퇴장
         document.getElementById("leaveBtn").onclick = () => {
-          if (!myName) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
-          cur.players = cur.players.filter(p => p !== myName);
+          const rawNick = nickInput.value.trim();
+          if (!rawNick) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
+          const candidates = Array.from(new Set([myName, rawNick].filter(Boolean)));
+          const matched = cur.players.filter(p =>
+            candidates.includes(p) || p.startsWith(rawNick + "/")
+          );
+          const targetsToLeave = matched.length ? matched : candidates;
+
+          cur.players = cur.players.filter(p => !targetsToLeave.includes(p));
           if (cur.players.length === 0) { cur.isOn = false; cur.startedAt = null; cur.endAt = null; }
-          syncPost({ action: "leave", court: cur.number, player: myName });
+
+          targetsToLeave.forEach(targetName => {
+            syncPost({ action: "leave", court: cur.number, player: targetName });
+          });
           render();
         };
 
@@ -961,10 +972,16 @@
       };
 
       document.getElementById("waitLeaveBtn").onclick = () => {
+        const rawNick = nickInput.value.trim();
+        if (!rawNick) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
         const myName = getMyName();
-        if (!myName) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
-        waitlist = waitlist.filter(w => w.name !== myName);
-        syncPost({ action: "wait_leave", player: myName, target: myName });
+        const candidates = Array.from(new Set([myName, rawNick].filter(Boolean)));
+        const matched = waitlist
+          .map(w => w.name)
+          .filter(name => candidates.includes(name) || name.startsWith(rawNick + "/"));
+        const targets = matched.length ? matched : [myName];
+        waitlist = waitlist.filter(w => !targets.includes(w.name));
+        targets.forEach(t => syncPost({ action: "wait_leave", player: myName, target: t }));
         renderWaitlist();
       };
 
