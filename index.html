@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
   <title>신대레포츠공원 그저테니스 실시간 코트 이용 앱</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://deokyong-ahn.github.io/just_tennis_useable_court/" />
+  <meta property="og:title" content="신대레포츠공원 그저테니스 실시간 코트 이용 앱" />
+  <meta property="og:description" content="참여 현황·대기 큐·캔볼 제출(1·3·5·9·11…) 실시간 공유" />
+  <meta property="og:image" content="https://deokyong-ahn.github.io/just_tennis_useable_court/just_tennis.png" />
+  <meta property="og:image:alt" content="신대레포츠공원 그저테니스 코트 현황판 썸네일" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="신대레포츠공원 그저테니스 실시간 코트 이용 앱" />
+  <meta name="twitter:description" content="참여 현황·대기 큐·캔볼 제출(1·3·5·9·11…) 실시간 공유" />
+  <meta name="twitter:image" content="https://deokyong-ahn.github.io/just_tennis_useable_court/just_tennis.png" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -29,6 +39,20 @@
     .top h1 { margin: 0; font-size: 1.15rem; }
     .top p { margin: 4px 0 0; font-size: 0.85rem; color: #94a3b8; }
     .btns { display: flex; gap: 8px; }
+    .thumb-banner {
+      margin-top: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: #121c30;
+      max-height: 220px;
+    }
+    .thumb-banner img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
     button, select {
       border: 0;
       border-radius: 9px;
@@ -208,6 +232,10 @@
       </div>
     </div>
 
+    <div class="thumb-banner">
+      <img src="./just_tennis.png" alt="신대레포츠공원 그저테니스 코트 현황판 썸네일" />
+    </div>
+
     <div class="tabs">
       <button type="button" class="tab-btn active" data-tab="courtPage">코트 현황판</button>
       <button type="button" class="tab-btn" data-tab="ntrpPage">NTRP 기준표 (내 실력 설정)</button>
@@ -339,7 +367,7 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const API_URL = "https://script.google.com/macros/s/AKfycby2PwOu3KBFUdWjSuCs1aDtIpFnXmXiXxMVUNJfUN_Vsz46mHimOv1Cu3qWj4QC3re8/exec";
+      const API_URL = "https://script.google.com/macros/s/AKfycbyXPZri1q3-PARQX7FhmC8nWSZWQZbtxFMuG9A9jNQN0CbsfoVlkjIKhvAwg-7AtZlt/exec";
       const NICK_KEY = "just_tennis_nickname";
       const NTRP_KEY = "just_tennis_ntrp";
       const TAGS = ["자유 이용", "구인 중", "4명 완료", "랠리(난타)"];
