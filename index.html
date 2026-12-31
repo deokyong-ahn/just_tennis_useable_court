@@ -8,7 +8,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://deokyong-ahn.github.io/just_tennis_useable_court/" />
   <meta property="og:title" content="신대레포츠공원 그저테니스 실시간 코트 이용 앱" />
-  <meta property="og:description" content="06~22시 시간대별 참여 현황·대기 큐·캔볼 제출 실시간 공유" />
+  <meta property="og:description" content="06~22시 연속·비연속 시간대 참여 현황·대기 큐·캔볼 제출 실시간 공유" />
   <meta property="og:image" content="https://deokyong-ahn.github.io/just_tennis_useable_court/just_tennis.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="신대레포츠공원 그저테니스 코트 현황판 썸네일" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="신대레포츠공원 그저테니스 실시간 코트 이용 앱" />
-  <meta name="twitter:description" content="06~22시 시간대별 참여 현황·대기 큐·캔볼 제출 실시간 공유" />
+  <meta name="twitter:description" content="06~22시 연속·비연속 시간대 참여 현황·대기 큐·캔볼 제출 실시간 공유" />
   <meta name="twitter:image" content="https://deokyong-ahn.github.io/just_tennis_useable_court/just_tennis.png" />
   <style>
     * { box-sizing: border-box; }
@@ -196,6 +196,12 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    .slot-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
     .slot-strip {
       display: flex;
       gap: 6px;
@@ -218,12 +224,15 @@
       gap: 5px;
     }
     .slot-btn.has-people { border-color: rgba(52, 211, 153, 0.55); color: #d1fae5; }
+    .slot-btn.checked { outline: 2px solid #38bdf8; }
     .slot-btn.active {
       background: #10b981;
       border-color: #6ee7b7;
       color: #022c22;
       box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
     }
+    .slot-check-mark { font-size: 0.72rem; font-weight: 900; color: #38bdf8; }
+    .slot-btn.active .slot-check-mark { color: #022c22; }
     .slot-count {
       font-size: 0.7rem;
       padding: 1px 6px;
@@ -235,6 +244,7 @@
       background: rgba(2, 44, 34, 0.22);
       color: #022c22;
     }
+    .mode-pill.on { background: #0284c7; color: #fff; }
 
     .nick-left, .wait-controls {
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 240px;
@@ -364,7 +374,7 @@
     <div class="top">
       <div>
         <h1>신대레포츠공원 그저테니스 실시간 코트 이용 앱</h1>
-        <p>오전 6시~밤 10시(1시간 단위) 참여 현황·대기 큐·캔볼 제출 실시간 공유</p>
+        <p>오전 6시~밤 10시(연속·비연속 시간대) 참여 현황·대기 큐·캔볼 제출 실시간 공유</p>
       </div>
       <div class="btns">
         <button type="button" class="kakao" id="shareBtn">카카오톡 공유</button>
@@ -438,7 +448,12 @@
       <div class="slot-box">
         <div class="slot-head">
           <label>이용 시간대 선택 (06:00 ~ 22:00)</label>
-          <span class="nick-hint" id="selectedSlotHint">선택됨: -</span>
+          <div class="slot-actions">
+            <span class="nick-hint" id="selectedSlotHint">선택됨: -</span>
+            <button type="button" class="mode-pill" id="multiSelectToggleBtn">다중 선택 OFF</button>
+            <button type="button" id="addRangeToCheckedBtn">+연속 추가</button>
+            <button type="button" id="clearCheckedSlotsBtn">체크 초기화</button>
+          </div>
         </div>
         <div class="slot-strip" id="slotStrip"></div>
       </div>
@@ -471,7 +486,7 @@
         <strong id="panelTitle">코트 관리</strong>
         <div class="panel-players" id="panelPlayers"></div>
         <div class="row-group">
-          <button type="button" class="primary" id="joinBtn">내 이름 참여 (선택 시간)</button>
+          <button type="button" class="primary" id="joinBtn">선택 시간 모두 참여</button>
           <button type="button" class="warn-exit" id="leaveBtn">코트 떠나기(퇴장)</button>
           <input id="guestInput" type="text" maxlength="16" placeholder="인원 이름 직접 추가" />
           <button type="button" id="addGuestBtn">+ 추가</button>
@@ -530,7 +545,7 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const API_URL = "https://script.google.com/macros/s/AKfycbzdgSvOqqDfOfiOKt86pQTVbpn6x16ntgv810h1HU8bszUU8NGglz9Abo9K8fZfR7t2/exec";
+      const API_URL = "https://script.google.com/macros/s/AKfycby8-nOCXUUr8gG1TB7LN-nbxx8CHVhoXdfF8hS-FnTtFdXS76aN5MAcuv2EiTugM75_/exec";
       const ADMIN_PIN = "2027";
       const NICK_KEY = "just_tennis_nickname";
       const NTRP_KEY = "just_tennis_ntrp";
@@ -580,6 +595,8 @@
         number: i + 1, slots: {}
       }));
       let selectedSlot = getDefaultSlot();
+      let multiSelectMode = false;
+      let checkedSlots = new Set([selectedSlot]);
       let waitlist = [];
       let notices = [];
       let isNoticeCollapsed = false;
@@ -605,6 +622,13 @@
         renderNtrpPage();
         render();
       });
+
+      function getEffectiveSlots(durationHours) {
+        if (multiSelectMode && checkedSlots.size > 0) {
+          return TIME_SLOTS.filter(sl => checkedSlots.has(sl));
+        }
+        return getConsecutiveSlots(selectedSlot, durationHours);
+      }
 
       function getSlotData(court, slot) {
         const s = court.slots && court.slots[slot];
@@ -750,24 +774,56 @@
 
       function renderSlots() {
         const strip = document.getElementById("slotStrip");
-        document.getElementById("selectedSlotHint").textContent = `선택 시간대: ${slotRangeLabel(selectedSlot)}`;
+        const modeBtn = document.getElementById("multiSelectToggleBtn");
+        modeBtn.textContent = multiSelectMode ? "다중 선택 ON" : "다중 선택 OFF";
+        modeBtn.classList.toggle("on", multiSelectMode);
+
+        const orderedChecked = TIME_SLOTS.filter(sl => checkedSlots.has(sl));
+        document.getElementById("selectedSlotHint").textContent = multiSelectMode
+          ? `다중 체크(${orderedChecked.length}개): ${orderedChecked.length ? orderedChecked.map(s => Number(s.slice(0, 2)) + "시").join(", ") : "없음"}`
+          : `선택 시간대: ${slotRangeLabel(selectedSlot)}`;
+
         strip.innerHTML = "";
         TIME_SLOTS.forEach(slot => {
           const total = getSlotTotalPlayers(slot);
+          const isChecked = multiSelectMode && checkedSlots.has(slot);
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "slot-btn"
             + (total > 0 ? " has-people" : "")
+            + (isChecked ? " checked" : "")
             + (slot === selectedSlot ? " active" : "");
           const hourNum = Number(slot.slice(0, 2));
-          btn.innerHTML = `<span>${hourNum}시</span>${total > 0 ? `<span class="slot-count">${total}</span>` : ""}`;
+          btn.innerHTML = `${isChecked ? `<span class="slot-check-mark">✓</span>` : ""}<span>${hourNum}시</span>${total > 0 ? `<span class="slot-count">${total}</span>` : ""}`;
           btn.onclick = () => {
             selectedSlot = slot;
+            if (multiSelectMode) {
+              if (checkedSlots.has(slot)) checkedSlots.delete(slot);
+              else checkedSlots.add(slot);
+            } else {
+              checkedSlots = new Set([slot]);
+            }
             render();
           };
           strip.appendChild(btn);
         });
       }
+
+      document.getElementById("multiSelectToggleBtn").onclick = () => {
+        multiSelectMode = !multiSelectMode;
+        if (multiSelectMode && checkedSlots.size === 0) checkedSlots.add(selectedSlot);
+        renderSlots();
+      };
+      document.getElementById("addRangeToCheckedBtn").onclick = () => {
+        const hrs = Number(document.getElementById("durationSelect").value) || 1;
+        multiSelectMode = true;
+        getConsecutiveSlots(selectedSlot, hrs).forEach(sl => checkedSlots.add(sl));
+        renderSlots();
+      };
+      document.getElementById("clearCheckedSlotsBtn").onclick = () => {
+        checkedSlots = new Set([selectedSlot]);
+        renderSlots();
+      };
 
       function renderNotices() {
         const listEl = document.getElementById("noticeList");
@@ -913,6 +969,23 @@
         });
       }
 
+      function applyJoinToCourt(court, playerName, slotsToJoin, fallbackTag) {
+        let added = false;
+        slotsToJoin.forEach(sl => {
+          const sd = getSlotData(court, sl);
+          if (!sd.players.includes(playerName)) {
+            sd.players.push(playerName);
+            added = true;
+          }
+          setSlotData(court, sl, sd.players, fallbackTag || sd.tag);
+        });
+        if (added) {
+          ensureLocalCanBall(playerName);
+          canBall.counts[playerName] += 1;
+        }
+        waitlist = waitlist.filter(w => w.name !== playerName);
+      }
+
       function getTargetCourtForPromote() {
         if (selected) {
           const sel = courts.find(c => c.number === selected);
@@ -928,29 +1001,19 @@
         if (!target) return;
 
         const durationHours = Number(document.getElementById("durationSelect").value) || 1;
-        const slotsToJoin = getConsecutiveSlots(selectedSlot, durationHours);
-        if (!confirm(`대기 중인 "${name}" 님을 ${target.number}번 코트 (${slotRangeLabel(selectedSlot)})에 참여 처리할까요?`)) return;
+        const slotsToJoin = getEffectiveSlots(durationHours);
+        if (!slotsToJoin.length) { alert("참여할 시간대를 1개 이상 선택해 주세요."); return; }
+        const label = slotsToJoin.map(s => Number(s.slice(0, 2)) + "시").join(", ");
+        if (!confirm(`대기 중인 "${name}" 님을 ${target.number}번 코트 (${label})에 참여 처리할까요?`)) return;
 
-        let added = false;
-        slotsToJoin.forEach(sl => {
-          const d = getSlotData(target, sl);
-          if (!d.players.includes(name)) {
-            d.players.push(name);
-            added = true;
-          }
-          setSlotData(target, sl, d.players, d.tag);
-        });
-        if (added) {
-          ensureLocalCanBall(name);
-          canBall.counts[name] += 1;
-        }
-        waitlist = waitlist.filter(w => w.name !== name);
+        applyJoinToCourt(target, name, slotsToJoin, getSlotData(target, selectedSlot).tag);
         selected = target.number;
 
         syncPost({
           action: "join",
           court: target.number,
           slot: selectedSlot,
+          slots: slotsToJoin,
           durationHours,
           player: name
         });
@@ -1000,7 +1063,7 @@
           joinChipBtn.type = "button";
           joinChipBtn.className = "chip-join";
           joinChipBtn.textContent = "참여";
-          joinChipBtn.title = "선택된 시간대 코트에 참여 처리";
+          joinChipBtn.title = "선택된 시간대(또는 다중 체크 시간대) 코트에 참여 처리";
           joinChipBtn.onclick = (e) => {
             e.stopPropagation();
             promoteWaitPlayerToCourt(w);
@@ -1082,28 +1145,16 @@
             </div>
           `;
           card.onclick = () => {
-            if (!isOn) {
+            if (!isOn && !multiSelectMode) {
               if (!myName) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
               const slotsToJoin = getConsecutiveSlots(selectedSlot, defaultHours);
-              let added = false;
-              slotsToJoin.forEach(sl => {
-                const sd = getSlotData(c, sl);
-                if (!sd.players.includes(myName)) {
-                  sd.players.push(myName);
-                  added = true;
-                }
-                setSlotData(c, sl, sd.players, sd.tag);
-              });
-              if (added) {
-                ensureLocalCanBall(myName);
-                canBall.counts[myName] += 1;
-              }
-              waitlist = waitlist.filter(w => w.name !== myName);
+              applyJoinToCourt(c, myName, slotsToJoin, d.tag);
               selected = c.number;
               syncPost({
                 action: "join",
                 court: c.number,
                 slot: selectedSlot,
+                slots: slotsToJoin,
                 durationHours: defaultHours,
                 player: myName,
                 tag: d.tag
@@ -1118,15 +1169,17 @@
 
         const panel = document.getElementById("panel");
         const cur = courts.find(c => c.number === selected);
-        const curSlotData = cur ? getSlotData(cur, selectedSlot) : null;
-        if (!cur || !curSlotData || curSlotData.players.length === 0) {
+        if (!cur) {
           panel.classList.remove("active");
           return;
         }
+        const curSlotData = getSlotData(cur, selectedSlot);
 
         panel.classList.add("active");
+        const effSlots = getEffectiveSlots(defaultHours);
+        const effLabel = effSlots.map(s => Number(s.slice(0, 2)) + "시").join(", ");
         document.getElementById("panelTitle").textContent =
-          `${cur.number}번 코트 · ${slotRangeLabel(selectedSlot)} (${curSlotData.players.length}명 · ${curSlotData.tag})`;
+          `${cur.number}번 코트 · ${slotRangeLabel(selectedSlot)} (${curSlotData.players.length}명 · ${curSlotData.tag}) · 적용예정: ${effLabel || "-"}`;
 
         const panelTagSelect = document.getElementById("panelTagSelect");
         panelTagSelect.value = curSlotData.tag;
@@ -1138,43 +1191,36 @@
 
         const panelPlayers = document.getElementById("panelPlayers");
         panelPlayers.innerHTML = "";
-        curSlotData.players.forEach(p => {
-          const chip = document.createElement("span");
-          chip.className = "player-chip";
-          chip.innerHTML = `${escapeHtml(p)} `;
-          const del = document.createElement("button");
-          del.type = "button"; del.className = "chip-del"; del.textContent = "×";
-          del.onclick = () => {
-            const remain = curSlotData.players.filter(x => x !== p);
-            setSlotData(cur, selectedSlot, remain, curSlotData.tag);
-            syncPost({ action: "leave", court: cur.number, slot: selectedSlot, player: p });
-            render();
-          };
-          chip.appendChild(del);
-          panelPlayers.appendChild(chip);
-        });
+        if (!curSlotData.players.length) {
+          panelPlayers.innerHTML = `<span style="color:#94a3b8;">이 시간대에 등록된 플레이어가 없습니다. 아래 버튼으로 참여를 추가하세요.</span>`;
+        } else {
+          curSlotData.players.forEach(p => {
+            const chip = document.createElement("span");
+            chip.className = "player-chip";
+            chip.innerHTML = `${escapeHtml(p)} `;
+            const del = document.createElement("button");
+            del.type = "button"; del.className = "chip-del"; del.textContent = "×";
+            del.onclick = () => {
+              const remain = curSlotData.players.filter(x => x !== p);
+              setSlotData(cur, selectedSlot, remain, curSlotData.tag);
+              syncPost({ action: "leave", court: cur.number, slot: selectedSlot, player: p });
+              render();
+            };
+            chip.appendChild(del);
+            panelPlayers.appendChild(chip);
+          });
+        }
 
         document.getElementById("joinBtn").onclick = () => {
           if (!myName) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
-          const slotsToJoin = getConsecutiveSlots(selectedSlot, defaultHours);
-          let added = false;
-          slotsToJoin.forEach(sl => {
-            const sd = getSlotData(cur, sl);
-            if (!sd.players.includes(myName)) {
-              sd.players.push(myName);
-              added = true;
-            }
-            setSlotData(cur, sl, sd.players, sd.tag);
-          });
-          if (added) {
-            ensureLocalCanBall(myName);
-            canBall.counts[myName] += 1;
-          }
-          waitlist = waitlist.filter(w => w.name !== myName);
+          const slotsToJoin = getEffectiveSlots(defaultHours);
+          if (!slotsToJoin.length) { alert("참여할 시간대를 1개 이상 선택해 주세요."); return; }
+          applyJoinToCourt(cur, myName, slotsToJoin, curSlotData.tag);
           syncPost({
             action: "join",
             court: cur.number,
             slot: selectedSlot,
+            slots: slotsToJoin,
             durationHours: defaultHours,
             player: myName,
             tag: curSlotData.tag
@@ -1190,25 +1236,15 @@
         document.getElementById("addGuestBtn").onclick = () => {
           const guest = guestInput.value.trim().slice(0, 16);
           if (!guest) { guestInput.focus(); return; }
-          const slotsToJoin = getConsecutiveSlots(selectedSlot, defaultHours);
-          let added = false;
-          slotsToJoin.forEach(sl => {
-            const sd = getSlotData(cur, sl);
-            if (!sd.players.includes(guest)) {
-              sd.players.push(guest);
-              added = true;
-            }
-            setSlotData(cur, sl, sd.players, sd.tag);
-          });
-          if (added) {
-            ensureLocalCanBall(guest);
-            canBall.counts[guest] += 1;
-          }
+          const slotsToJoin = getEffectiveSlots(defaultHours);
+          if (!slotsToJoin.length) { alert("참여할 시간대를 1개 이상 선택해 주세요."); return; }
+          applyJoinToCourt(cur, guest, slotsToJoin, curSlotData.tag);
           guestInput.value = "";
           syncPost({
             action: "join",
             court: cur.number,
             slot: selectedSlot,
+            slots: slotsToJoin,
             durationHours: defaultHours,
             player: guest,
             tag: curSlotData.tag
