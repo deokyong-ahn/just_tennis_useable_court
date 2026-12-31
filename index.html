@@ -8,12 +8,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://deokyong-ahn.github.io/just_tennis_useable_court/" />
   <meta property="og:title" content="신대레포츠공원 그저테니스 실시간 코트 이용 앱" />
-  <meta property="og:description" content="참여 현황·대기 큐·캔볼 제출(1·3·5·9·11…) 실시간 공유" />
+  <meta property="og:description" content="06~22시 시간대별 참여 현황·대기 큐·캔볼 제출 실시간 공유" />
   <meta property="og:image" content="https://deokyong-ahn.github.io/just_tennis_useable_court/just_tennis.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="신대레포츠공원 그저테니스 코트 현황판 썸네일" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="신대레포츠공원 그저테니스 실시간 코트 이용 앱" />
-  <meta name="twitter:description" content="참여 현황·대기 큐·캔볼 제출(1·3·5·9·11…) 실시간 공유" />
+  <meta name="twitter:description" content="06~22시 시간대별 참여 현황·대기 큐·캔볼 제출 실시간 공유" />
   <meta name="twitter:image" content="https://deokyong-ahn.github.io/just_tennis_useable_court/just_tennis.png" />
   <style>
     * { box-sizing: border-box; }
@@ -45,12 +48,13 @@
       overflow: hidden;
       border: 1px solid rgba(52, 211, 153, 0.35);
       background: #121c30;
-      max-height: 220px;
+      height: 220px;
     }
     .thumb-banner img {
       width: 100%;
-      height: 220px;
+      height: 100%;
       object-fit: cover;
+      object-position: 65% 42%;
       display: block;
     }
     button, select {
@@ -70,6 +74,89 @@
     .primary { background: #10b981; color: #022c22; }
     .sky { background: #0284c7; color: #fff; }
 
+    .notice-box {
+      margin-top: 12px;
+      background: #121c30;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .notice-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .notice-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
+    .notice-badge {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fef3c7;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .notice-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .notice-item {
+      background: #0b1220;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-left: 3px solid #f59e0b;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .notice-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .notice-body {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #f8fafc;
+      white-space: pre-wrap;
+    }
+    .notice-form {
+      margin-top: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: #0b1220;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .notice-form.open { display: flex; }
+    .notice-form textarea {
+      width: 100%;
+      min-height: 68px;
+      resize: vertical;
+      background: #121c30;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
     .tabs { display: flex; gap: 8px; margin-top: 12px; }
     .tab-btn {
       flex: 1;
@@ -84,7 +171,7 @@
     .page { display: none; }
     .page.active { display: block; }
 
-    .nick-bar, .wait-box, .canball-box, .ntrp-box {
+    .nick-bar, .wait-box, .canball-box, .ntrp-box, .slot-box {
       margin-top: 12px;
       background: #121c30;
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -96,6 +183,59 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+    .slot-box {
+      border-color: rgba(52, 211, 153, 0.45);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .slot-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .slot-strip::-webkit-scrollbar { height: 6px; }
+    .slot-strip::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    .slot-btn {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: #0b1220;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .slot-btn.has-people { border-color: rgba(52, 211, 153, 0.55); color: #d1fae5; }
+    .slot-btn.active {
+      background: #10b981;
+      border-color: #6ee7b7;
+      color: #022c22;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+    }
+    .slot-count {
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: inherit;
+    }
+    .slot-btn.active .slot-count {
+      background: rgba(2, 44, 34, 0.22);
+      color: #022c22;
+    }
+
     .nick-left, .wait-controls {
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 240px;
     }
@@ -224,13 +364,37 @@
     <div class="top">
       <div>
         <h1>신대레포츠공원 그저테니스 실시간 코트 이용 앱</h1>
-        <p>참여 현황·대기 큐·캔볼 제출(1·3·5·9·11…) 실시간 공유</p>
+        <p>오전 6시~밤 10시(1시간 단위) 참여 현황·대기 큐·캔볼 제출 실시간 공유</p>
       </div>
       <div class="btns">
         <button type="button" class="kakao" id="shareBtn">카카오톡 공유</button>
-        <button type="button" class="danger" id="allOffBtn">전체 OFF</button>
+        <button type="button" class="danger" id="allOffBtn">선택 시간 전체 OFF</button>
       </div>
     </div>
+
+    <section class="notice-box" id="noticeBox" aria-label="공지게시판">
+      <div class="notice-head">
+        <div class="notice-title">
+          <span>공지게시판</span>
+          <span class="notice-badge" id="noticeCount">0건</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="toggleNoticeFormBtn">공지 작성(PIN)</button>
+          <button type="button" id="collapseNoticeBtn">접기</button>
+        </div>
+      </div>
+
+      <div class="notice-form" id="noticeForm">
+        <input id="noticeTitleInput" type="text" maxlength="40" placeholder="제목 (예: 오늘 19시 코트 정비 안내)" />
+        <textarea id="noticeBodyInput" maxlength="400" placeholder="공지 내용을 입력하세요."></textarea>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" class="primary" id="saveNoticeBtn">등록</button>
+          <button type="button" id="cancelNoticeBtn">취소</button>
+        </div>
+      </div>
+
+      <div class="notice-list" id="noticeList"></div>
+    </section>
 
     <div class="thumb-banner">
       <img src="./just_tennis.png" alt="신대레포츠공원 그저테니스 코트 현황판 썸네일" />
@@ -258,18 +422,25 @@
             <option value="4.5">4.5</option>
             <option value="5.0+">5.0+</option>
           </select>
-          <label for="durationSelect">이용</label>
+          <label for="durationSelect">연속 참여</label>
           <select id="durationSelect">
-            <option value="1">1시간</option>
-            <option value="1.5">1.5시간</option>
-            <option value="2" selected>2시간</option>
+            <option value="1" selected>1시간</option>
+            <option value="2">2시간</option>
             <option value="3">3시간</option>
           </select>
         </div>
         <div class="nick-actions">
           <button type="button" class="warn-exit" id="quickExitBtn">코트 떠나기(퇴장)</button>
-          <span class="nick-hint">참여 시 NTRP 자동 표기 · 4시간 미갱신 자동 OFF</span>
+          <span class="nick-hint">참여 시 NTRP 자동 표기 · 매일 자정 초기화</span>
         </div>
+      </div>
+
+      <div class="slot-box">
+        <div class="slot-head">
+          <label>이용 시간대 선택 (06:00 ~ 22:00)</label>
+          <span class="nick-hint" id="selectedSlotHint">선택됨: -</span>
+        </div>
+        <div class="slot-strip" id="slotStrip"></div>
       </div>
 
       <div class="wait-box">
@@ -300,7 +471,7 @@
         <strong id="panelTitle">코트 관리</strong>
         <div class="panel-players" id="panelPlayers"></div>
         <div class="row-group">
-          <button type="button" class="primary" id="joinBtn">내 이름 참여</button>
+          <button type="button" class="primary" id="joinBtn">내 이름 참여 (선택 시간)</button>
           <button type="button" class="warn-exit" id="leaveBtn">코트 떠나기(퇴장)</button>
           <input id="guestInput" type="text" maxlength="16" placeholder="인원 이름 직접 추가" />
           <button type="button" id="addGuestBtn">+ 추가</button>
@@ -313,19 +484,11 @@
             <option value="4명 완료">4명 완료</option>
             <option value="랠리(난타)">랠리(난타)</option>
           </select>
-          <label for="panelDurationSelect">종료 예정 연장</label>
-          <select id="panelDurationSelect">
-            <option value="1">+1시간</option>
-            <option value="1.5">+1.5시간</option>
-            <option value="2" selected>+2시간</option>
-            <option value="3">+3시간</option>
-          </select>
-          <button type="button" id="applyTimeBtn">시간 적용</button>
         </div>
-        <div style="font-size:0.82rem;color:#94a3b8;">코트 이동 (내 이름이 있으면 내 이름만 이동)</div>
+        <div style="font-size:0.82rem;color:#94a3b8;">코트 이동 (선택 시간대 내 이동 · 내 이름이 있으면 내 이름만)</div>
         <div class="targets" id="targets"></div>
         <div class="row-group" style="margin-bottom:0;">
-          <button type="button" class="danger" id="offOneBtn">이 코트 전체 끄기 (OFF)</button>
+          <button type="button" class="danger" id="offOneBtn">이 시간대 코트 비우기 (OFF)</button>
           <button type="button" id="closeBtn">닫기</button>
         </div>
       </div>
@@ -368,10 +531,30 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const API_URL = "https://script.google.com/macros/s/AKfycbyXPZri1q3-PARQX7FhmC8nWSZWQZbtxFMuG9A9jNQN0CbsfoVlkjIKhvAwg-7AtZlt/exec";
+      const ADMIN_PIN = "2027";
       const NICK_KEY = "just_tennis_nickname";
       const NTRP_KEY = "just_tennis_ntrp";
       const TAGS = ["자유 이용", "구인 중", "4명 완료", "랠리(난타)"];
       const BASE_STEPS = [1, 3, 5, 9];
+      const TIME_SLOTS = Array.from({ length: 16 }, (_, i) => `${String(i + 6).padStart(2, "0")}:00`);
+
+      function getDefaultSlot() {
+        const h = new Date().getHours();
+        if (h >= 6 && h <= 21) return `${String(h).padStart(2, "0")}:00`;
+        return "06:00";
+      }
+
+      function slotRangeLabel(slot) {
+        const h = Number(slot.slice(0, 2));
+        return `${slot}~${String(h + 1).padStart(2, "0")}:00`;
+      }
+
+      function getConsecutiveSlots(startSlot, hours) {
+        const idx = TIME_SLOTS.indexOf(startSlot);
+        if (idx === -1) return [startSlot];
+        const count = Math.max(1, Math.min(3, Number(hours) || 1));
+        return TIME_SLOTS.slice(idx, idx + count);
+      }
 
       const NTRP_DATA = [
         { level: "1.5", title: "입문 초기", desc: "테니스를 막 시작해 폼과 스윙을 익히는 단계입니다. 짧은 거리에서 몇 번 정도 공을 주고받을 수 있습니다.", tip: "추천: 초보 랠리, 레슨 코트" },
@@ -394,9 +577,12 @@
       document.getElementById("backToCourtBtn").onclick = () => openTab("courtPage");
 
       let courts = Array.from({ length: 8 }, (_, i) => ({
-        number: i + 1, isOn: false, players: [], tag: "자유 이용", startedAt: null, endAt: null, updatedAt: null
+        number: i + 1, slots: {}
       }));
+      let selectedSlot = getDefaultSlot();
       let waitlist = [];
+      let notices = [];
+      let isNoticeCollapsed = false;
       let canBall = { date: "", counts: {}, submitted: {} };
       let lastLog = "대기 중";
       let selected = null;
@@ -419,6 +605,29 @@
         renderNtrpPage();
         render();
       });
+
+      function getSlotData(court, slot) {
+        const s = court.slots && court.slots[slot];
+        if (!s || typeof s !== "object") return { players: [], tag: "자유 이용" };
+        return {
+          players: Array.isArray(s.players) ? s.players.filter(Boolean) : [],
+          tag: TAGS.includes(s.tag) ? s.tag : "자유 이용"
+        };
+      }
+
+      function setSlotData(court, slot, players, tag) {
+        if (!court.slots) court.slots = {};
+        const clean = Array.isArray(players) ? players.filter(Boolean) : [];
+        if (clean.length === 0) {
+          delete court.slots[slot];
+        } else {
+          court.slots[slot] = { players: clean, tag: TAGS.includes(tag) ? tag : "자유 이용" };
+        }
+      }
+
+      function getSlotTotalPlayers(slot) {
+        return courts.reduce((sum, c) => sum + getSlotData(c, slot).players.length, 0);
+      }
 
       function renderNtrpPage() {
         const grid = document.getElementById("ntrpGrid");
@@ -474,16 +683,6 @@
           "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
         }[s]));
       }
-      function formatClock(iso) {
-        if (!iso) return "";
-        const d = new Date(iso);
-        return Number.isNaN(d.getTime()) ? "" : d.toTimeString().slice(0, 5);
-      }
-      function formatElapsed(startedAt) {
-        if (!startedAt) return "";
-        const mins = Math.max(0, Math.floor((Date.now() - Date.parse(startedAt)) / 60000));
-        return mins < 60 ? `${mins}분째` : `${Math.floor(mins / 60)}시간 ${mins % 60}분째`;
-      }
 
       function getMilestones(count, row) {
         const steps = BASE_STEPS.slice();
@@ -516,20 +715,29 @@
       `;
 
       function normalizeCourts(list) {
-        return list.map((c, idx) => ({
-          number: Number(c.number) || idx + 1,
-          isOn: Boolean(c.isOn),
-          players: Array.isArray(c.players) ? c.players.filter(Boolean) : [],
-          tag: TAGS.includes(c.tag) ? c.tag : "자유 이용",
-          startedAt: c.startedAt || null,
-          endAt: c.endAt || null,
-          updatedAt: c.updatedAt || null
-        }));
+        return Array.from({ length: 8 }, (_, idx) => {
+          const found = list.find(c => Number(c.number) === idx + 1) || list[idx] || {};
+          const slots = {};
+          if (found.slots && typeof found.slots === "object") {
+            Object.keys(found.slots).forEach(k => {
+              if (!TIME_SLOTS.includes(k)) return;
+              const s = found.slots[k];
+              if (s && Array.isArray(s.players) && s.players.filter(Boolean).length > 0) {
+                slots[k] = {
+                  players: s.players.filter(Boolean),
+                  tag: TAGS.includes(s.tag) ? s.tag : "자유 이용"
+                };
+              }
+            });
+          }
+          return { number: idx + 1, slots };
+        });
       }
 
       function applyServerData(data) {
         if (Array.isArray(data.courts)) courts = normalizeCourts(data.courts);
         if (Array.isArray(data.waitlist)) waitlist = data.waitlist;
+        if (Array.isArray(data.notices)) notices = data.notices;
         if (data.canBall && typeof data.canBall === "object") {
           canBall = {
             date: data.canBall.date || "",
@@ -540,6 +748,103 @@
         if (typeof data.lastLog === "string" && data.lastLog) lastLog = data.lastLog;
       }
 
+      function renderSlots() {
+        const strip = document.getElementById("slotStrip");
+        document.getElementById("selectedSlotHint").textContent = `선택 시간대: ${slotRangeLabel(selectedSlot)}`;
+        strip.innerHTML = "";
+        TIME_SLOTS.forEach(slot => {
+          const total = getSlotTotalPlayers(slot);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-btn"
+            + (total > 0 ? " has-people" : "")
+            + (slot === selectedSlot ? " active" : "");
+          const hourNum = Number(slot.slice(0, 2));
+          btn.innerHTML = `<span>${hourNum}시</span>${total > 0 ? `<span class="slot-count">${total}</span>` : ""}`;
+          btn.onclick = () => {
+            selectedSlot = slot;
+            render();
+          };
+          strip.appendChild(btn);
+        });
+      }
+
+      function renderNotices() {
+        const listEl = document.getElementById("noticeList");
+        const countEl = document.getElementById("noticeCount");
+        const collapseBtn = document.getElementById("collapseNoticeBtn");
+        countEl.textContent = `${notices.length}건`;
+        collapseBtn.textContent = isNoticeCollapsed ? "펼치기" : "접기";
+        listEl.style.display = isNoticeCollapsed ? "none" : "flex";
+        if (isNoticeCollapsed) return;
+
+        listEl.innerHTML = "";
+        if (!notices.length) {
+          listEl.innerHTML = `<div class="notice-item"><p class="notice-body" style="color:#94a3b8;">등록된 공지가 없습니다.</p></div>`;
+          return;
+        }
+        notices.forEach(n => {
+          const item = document.createElement("div");
+          item.className = "notice-item";
+          item.innerHTML = `
+            <div class="notice-meta">
+              <strong>${escapeHtml(n.title || "공지")}</strong>
+              <span>${escapeHtml(n.createdAt || "")}</span>
+            </div>
+            <p class="notice-body">${escapeHtml(n.body || "")}</p>
+          `;
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "cb-btn";
+          delBtn.style.marginTop = "6px";
+          delBtn.style.color = "#fca5a5";
+          delBtn.textContent = "삭제";
+          delBtn.onclick = async () => {
+            const pin = prompt("공지를 삭제하려면 관리자 PIN을 입력하세요.");
+            if (pin === null) return;
+            if (pin.trim() !== ADMIN_PIN) { alert("PIN 번호가 일치하지 않습니다."); return; }
+            notices = notices.filter(x => x.id !== n.id);
+            renderNotices();
+            await syncPost({ action: "delete_notice", id: n.id, pin: pin.trim(), player: getMyName() || "관리자" });
+          };
+          item.appendChild(delBtn);
+          listEl.appendChild(item);
+        });
+      }
+
+      document.getElementById("collapseNoticeBtn").onclick = () => {
+        isNoticeCollapsed = !isNoticeCollapsed;
+        renderNotices();
+      };
+      document.getElementById("toggleNoticeFormBtn").onclick = () => {
+        document.getElementById("noticeForm").classList.toggle("open");
+      };
+      document.getElementById("cancelNoticeBtn").onclick = () => {
+        document.getElementById("noticeForm").classList.remove("open");
+      };
+      document.getElementById("saveNoticeBtn").onclick = async () => {
+        const pin = prompt("공지를 등록하려면 관리자 PIN을 입력하세요.");
+        if (pin === null) return;
+        if (pin.trim() !== ADMIN_PIN) { alert("PIN 번호가 일치하지 않습니다."); return; }
+
+        const title = document.getElementById("noticeTitleInput").value.trim();
+        const body = document.getElementById("noticeBodyInput").value.trim();
+        if (!title && !body) { alert("제목 또는 공지 내용을 입력해 주세요."); return; }
+
+        const newNotice = {
+          id: `n_${Date.now()}`,
+          title: title || "공지",
+          body,
+          createdAt: new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })
+        };
+        notices = [newNotice, ...notices].slice(0, 20);
+        document.getElementById("noticeTitleInput").value = "";
+        document.getElementById("noticeBodyInput").value = "";
+        document.getElementById("noticeForm").classList.remove("open");
+        renderNotices();
+        await syncPost({ action: "add_notice", notice: newNotice, pin: pin.trim(), player: getMyName() || "관리자" });
+      };
+
       function ensureLocalCanBall(name) {
         if (!name) return;
         if (typeof canBall.counts[name] !== "number") canBall.counts[name] = 0;
@@ -549,10 +854,13 @@
       function renderCanBall() {
         document.getElementById("canballDate").textContent = canBall.date || "오늘";
         const tbody = document.getElementById("canballBody");
+        const activePlayers = courts.flatMap(c =>
+          Object.values(c.slots || {}).flatMap(s => s.players || [])
+        );
         const names = Array.from(new Set([
           ...Object.keys(canBall.counts || {}),
           ...Object.keys(canBall.submitted || {}),
-          ...courts.flatMap(c => c.players)
+          ...activePlayers
         ])).filter(Boolean).sort((a, b) => a.localeCompare(b, "ko"));
 
         tbody.innerHTML = "";
@@ -610,7 +918,7 @@
           const sel = courts.find(c => c.number === selected);
           if (sel) return sel;
         }
-        return courts.find(c => c.isOn) || courts[0];
+        return courts.find(c => getSlotData(c, selectedSlot).players.length > 0) || courts[0];
       }
 
       function promoteWaitPlayerToCourt(waitItem) {
@@ -619,19 +927,20 @@
         const target = getTargetCourtForPromote();
         if (!target) return;
 
-        const defaultHours = Number(document.getElementById("durationSelect").value) || 2;
-        const nowIso = new Date().toISOString();
+        const durationHours = Number(document.getElementById("durationSelect").value) || 1;
+        const slotsToJoin = getConsecutiveSlots(selectedSlot, durationHours);
+        if (!confirm(`대기 중인 "${name}" 님을 ${target.number}번 코트 (${slotRangeLabel(selectedSlot)})에 참여 처리할까요?`)) return;
 
-        if (!confirm(`대기 중인 "${name}" 님을 ${target.number}번 코트에 참여 처리할까요?`)) return;
-
-        if (!target.isOn || !target.startedAt) {
-          target.startedAt = nowIso;
-          target.endAt = new Date(Date.now() + defaultHours * 3600000).toISOString();
-        }
-        target.isOn = true;
-        target.updatedAt = nowIso;
-        if (!target.players.includes(name)) {
-          target.players.push(name);
+        let added = false;
+        slotsToJoin.forEach(sl => {
+          const d = getSlotData(target, sl);
+          if (!d.players.includes(name)) {
+            d.players.push(name);
+            added = true;
+          }
+          setSlotData(target, sl, d.players, d.tag);
+        });
+        if (added) {
           ensureLocalCanBall(name);
           canBall.counts[name] += 1;
         }
@@ -641,9 +950,9 @@
         syncPost({
           action: "join",
           court: target.number,
-          player: name,
-          tag: target.tag,
-          durationHours: defaultHours
+          slot: selectedSlot,
+          durationHours,
+          player: name
         });
         render();
       }
@@ -655,26 +964,22 @@
 
         const jobs = [];
         courtList.forEach(court => {
-          const matched = court.players.filter(p => isSameIdentity(p, rawNick, curNtrp));
+          const d = getSlotData(court, selectedSlot);
+          const matched = d.players.filter(p => isSameIdentity(p, rawNick, curNtrp));
           if (!matched.length) return;
-          court.players = court.players.filter(p => !matched.includes(p));
-          court.updatedAt = new Date().toISOString();
-          if (court.players.length === 0) {
-            court.isOn = false;
-            court.startedAt = null;
-            court.endAt = null;
-          }
+          const remain = d.players.filter(p => !matched.includes(p));
+          setSlotData(court, selectedSlot, remain, d.tag);
           matched.forEach(targetName => jobs.push({ courtNumber: court.number, targetName }));
         });
 
         if (!jobs.length) {
-          alert("코트 명단에서 내 이름을 찾지 못했습니다.");
+          alert(`${slotRangeLabel(selectedSlot)} 코트 명단에서 내 이름을 찾지 못했습니다.`);
           return;
         }
 
         render();
         for (const job of jobs) {
-          await syncPost({ action: "leave", court: job.courtNumber, player: job.targetName });
+          await syncPost({ action: "leave", court: job.courtNumber, slot: selectedSlot, player: job.targetName });
         }
       }
 
@@ -695,7 +1000,7 @@
           joinChipBtn.type = "button";
           joinChipBtn.className = "chip-join";
           joinChipBtn.textContent = "참여";
-          joinChipBtn.title = "선택된 코트(또는 진행 코트)에 참여 처리";
+          joinChipBtn.title = "선택된 시간대 코트에 참여 처리";
           joinChipBtn.onclick = (e) => {
             e.stopPropagation();
             promoteWaitPlayerToCourt(w);
@@ -716,6 +1021,8 @@
       }
 
       function render() {
+        renderNotices();
+        renderSlots();
         renderWaitlist();
         renderCanBall();
         document.getElementById("lastLogText").textContent = `최근 변경: ${lastLog}`;
@@ -724,68 +1031,83 @@
         const myName = getMyName();
         const rawNick = nickInput.value.trim();
         const curNtrp = ntrpSelect.value;
-        const defaultHours = Number(document.getElementById("durationSelect").value) || 2;
+        const defaultHours = Number(document.getElementById("durationSelect").value) || 1;
 
         const quickExitBtn = document.getElementById("quickExitBtn");
-        const myActiveCourts = courts.filter(c => c.isOn && c.players.some(p => isSameIdentity(p, rawNick, curNtrp)));
+        const myActiveCourts = courts.filter(c =>
+          getSlotData(c, selectedSlot).players.some(p => isSameIdentity(p, rawNick, curNtrp))
+        );
         quickExitBtn.textContent = myActiveCourts.length
           ? `코트 떠나기(퇴장) · ${myActiveCourts.map(c => c.number + "번").join(",")}`
           : "코트 떠나기(퇴장)";
         quickExitBtn.disabled = !rawNick || myActiveCourts.length === 0;
         quickExitBtn.style.opacity = quickExitBtn.disabled ? "0.5" : "1";
 
-        const activeCourts = courts.filter(c => c.isOn);
-        const totalPlayers = courts.reduce((sum, c) => sum + c.players.length, 0);
+        const activeCourts = courts.filter(c => getSlotData(c, selectedSlot).players.length > 0);
+        const totalPlayers = activeCourts.reduce((sum, c) => sum + getSlotData(c, selectedSlot).players.length, 0);
         document.getElementById("summaryText").textContent = activeCourts.length
-          ? `사용중: ${activeCourts.map(c => c.number + "번").join(", ")} (${activeCourts.length}면) · 인원 ${totalPlayers}명`
-          : "사용중: 없음 · 인원 0명";
+          ? `[${slotRangeLabel(selectedSlot)}] 사용중: ${activeCourts.map(c => c.number + "번").join(", ")} (${activeCourts.length}면) · 인원 ${totalPlayers}명`
+          : `[${slotRangeLabel(selectedSlot)}] 사용중: 없음 · 인원 0명`;
 
         grid.innerHTML = "";
         courts.forEach(c => {
+          const d = getSlotData(c, selectedSlot);
+          const isOn = d.players.length > 0;
           const card = document.createElement("div");
-          card.className = "card" + (c.isOn ? " on" : "") + (selected === c.number ? " selected" : "");
-          const countText = c.players.length ? `${c.players.length}명` : (c.isOn ? "사용중" : "0명");
-          const chips = c.players.length
-            ? `<div class="players-wrap">${c.players.map(p => `<span class="player-chip">${escapeHtml(p)}</span>`).join("")}</div>`
+          card.className = "card" + (isOn ? " on" : "") + (selected === c.number ? " selected" : "");
+          const countText = `${d.players.length}명`;
+          const chips = isOn
+            ? `<div class="players-wrap">${d.players.map(p => `<span class="player-chip">${escapeHtml(p)}</span>`).join("")}</div>`
             : "";
-          const timeInfo = c.isOn
-            ? `${formatElapsed(c.startedAt)}${formatClock(c.endAt) ? ` · ~${formatClock(c.endAt)}` : ""}`
-            : "대기중";
 
           card.innerHTML = `
             <div class="card-head">
               <span>${c.number}번 코트</span>
-              <span class="pill">${c.isOn ? `ON · ${countText}` : "OFF"}</span>
+              <span class="pill">${isOn ? `ON · ${countText}` : "OFF"}</span>
             </div>
             <div class="tag-row">
-              <span class="tag-badge">${escapeHtml(c.tag)}</span>
-              <span class="time-badge">${escapeHtml(timeInfo)}</span>
+              <span class="tag-badge">${escapeHtml(d.tag)}</span>
+              <span class="time-badge">${escapeHtml(slotRangeLabel(selectedSlot))}</span>
             </div>
             <div class="court-svg-wrap">
               ${courtSvg}
-              <div class="banner ${c.isOn ? "" : "off"}">
-                <span class="status-badge">${c.isOn ? (c.players.length ? `${c.players.length}명 사용중` : "사용중 (이름 미등록)") : "터치하여 참여"}</span>
+              <div class="banner ${isOn ? "" : "off"}">
+                <span class="status-badge">${isOn ? `${d.players.length}명 참여` : "터치하여 참여"}</span>
                 ${chips}
               </div>
             </div>
             <div class="card-foot">
-              <span class="card-foot-names">${c.players.length ? c.players.map(escapeHtml).join(", ") : (c.isOn ? "터치해서 이름 등록" : "대기중")}</span>
+              <span class="card-foot-names">${isOn ? d.players.map(escapeHtml).join(", ") : "대기중"}</span>
               <span>#${c.number}</span>
             </div>
           `;
           card.onclick = () => {
-            if (!c.isOn) {
+            if (!isOn) {
               if (!myName) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
-              const nowIso = new Date().toISOString();
-              c.isOn = true; c.startedAt = nowIso; c.endAt = new Date(Date.now() + defaultHours * 3600000).toISOString(); c.updatedAt = nowIso;
-              if (!c.players.includes(myName)) {
-                c.players.push(myName);
+              const slotsToJoin = getConsecutiveSlots(selectedSlot, defaultHours);
+              let added = false;
+              slotsToJoin.forEach(sl => {
+                const sd = getSlotData(c, sl);
+                if (!sd.players.includes(myName)) {
+                  sd.players.push(myName);
+                  added = true;
+                }
+                setSlotData(c, sl, sd.players, sd.tag);
+              });
+              if (added) {
                 ensureLocalCanBall(myName);
                 canBall.counts[myName] += 1;
               }
               waitlist = waitlist.filter(w => w.name !== myName);
               selected = c.number;
-              syncPost({ action: "toggle_on", court: c.number, player: myName, tag: c.tag, durationHours: defaultHours });
+              syncPost({
+                action: "join",
+                court: c.number,
+                slot: selectedSlot,
+                durationHours: defaultHours,
+                player: myName,
+                tag: d.tag
+              });
             } else {
               selected = selected === c.number ? null : c.number;
             }
@@ -795,62 +1117,68 @@
         });
 
         const panel = document.getElementById("panel");
-        const cur = courts.find(c => c.number === selected && c.isOn);
-        if (!cur) { panel.classList.remove("active"); return; }
+        const cur = courts.find(c => c.number === selected);
+        const curSlotData = cur ? getSlotData(cur, selectedSlot) : null;
+        if (!cur || !curSlotData || curSlotData.players.length === 0) {
+          panel.classList.remove("active");
+          return;
+        }
 
         panel.classList.add("active");
-        const startClock = formatClock(cur.startedAt);
-        const endClock = formatClock(cur.endAt);
         document.getElementById("panelTitle").textContent =
-          `${cur.number}번 코트 (${cur.players.length}명 · ${cur.tag}${startClock ? ` · ${startClock}~${endClock}` : ""})`;
+          `${cur.number}번 코트 · ${slotRangeLabel(selectedSlot)} (${curSlotData.players.length}명 · ${curSlotData.tag})`;
 
         const panelTagSelect = document.getElementById("panelTagSelect");
-        panelTagSelect.value = cur.tag;
+        panelTagSelect.value = curSlotData.tag;
         panelTagSelect.onchange = () => {
-          cur.tag = panelTagSelect.value; cur.updatedAt = new Date().toISOString();
-          syncPost({ action: "set_tag", court: cur.number, player: myName, tag: cur.tag });
-          render();
-        };
-
-        document.getElementById("applyTimeBtn").onclick = () => {
-          const hrs = Number(document.getElementById("panelDurationSelect").value) || 2;
-          cur.endAt = new Date(Date.now() + hrs * 3600000).toISOString(); cur.updatedAt = new Date().toISOString();
-          syncPost({ action: "set_duration", court: cur.number, player: myName, durationHours: hrs });
+          setSlotData(cur, selectedSlot, curSlotData.players, panelTagSelect.value);
+          syncPost({ action: "set_tag", court: cur.number, slot: selectedSlot, player: myName, tag: panelTagSelect.value });
           render();
         };
 
         const panelPlayers = document.getElementById("panelPlayers");
         panelPlayers.innerHTML = "";
-        if (!cur.players.length) {
-          panelPlayers.innerHTML = `<span style="color:#94a3b8;">아직 등록된 플레이어가 없습니다.</span>`;
-        } else {
-          cur.players.forEach(p => {
-            const chip = document.createElement("span");
-            chip.className = "player-chip";
-            chip.innerHTML = `${escapeHtml(p)} `;
-            const del = document.createElement("button");
-            del.type = "button"; del.className = "chip-del"; del.textContent = "×";
-            del.onclick = () => {
-              cur.players = cur.players.filter(x => x !== p);
-              if (cur.players.length === 0) { cur.isOn = false; cur.startedAt = null; cur.endAt = null; }
-              syncPost({ action: "leave", court: cur.number, player: p });
-              render();
-            };
-            chip.appendChild(del);
-            panelPlayers.appendChild(chip);
-          });
-        }
+        curSlotData.players.forEach(p => {
+          const chip = document.createElement("span");
+          chip.className = "player-chip";
+          chip.innerHTML = `${escapeHtml(p)} `;
+          const del = document.createElement("button");
+          del.type = "button"; del.className = "chip-del"; del.textContent = "×";
+          del.onclick = () => {
+            const remain = curSlotData.players.filter(x => x !== p);
+            setSlotData(cur, selectedSlot, remain, curSlotData.tag);
+            syncPost({ action: "leave", court: cur.number, slot: selectedSlot, player: p });
+            render();
+          };
+          chip.appendChild(del);
+          panelPlayers.appendChild(chip);
+        });
 
         document.getElementById("joinBtn").onclick = () => {
           if (!myName) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
-          if (!cur.players.includes(myName)) {
-            cur.players.push(myName);
+          const slotsToJoin = getConsecutiveSlots(selectedSlot, defaultHours);
+          let added = false;
+          slotsToJoin.forEach(sl => {
+            const sd = getSlotData(cur, sl);
+            if (!sd.players.includes(myName)) {
+              sd.players.push(myName);
+              added = true;
+            }
+            setSlotData(cur, sl, sd.players, sd.tag);
+          });
+          if (added) {
             ensureLocalCanBall(myName);
             canBall.counts[myName] += 1;
           }
-          cur.isOn = true;
           waitlist = waitlist.filter(w => w.name !== myName);
-          syncPost({ action: "join", court: cur.number, player: myName, tag: cur.tag, durationHours: defaultHours });
+          syncPost({
+            action: "join",
+            court: cur.number,
+            slot: selectedSlot,
+            durationHours: defaultHours,
+            player: myName,
+            tag: curSlotData.tag
+          });
           render();
         };
 
@@ -862,13 +1190,29 @@
         document.getElementById("addGuestBtn").onclick = () => {
           const guest = guestInput.value.trim().slice(0, 16);
           if (!guest) { guestInput.focus(); return; }
-          if (!cur.players.includes(guest)) {
-            cur.players.push(guest);
+          const slotsToJoin = getConsecutiveSlots(selectedSlot, defaultHours);
+          let added = false;
+          slotsToJoin.forEach(sl => {
+            const sd = getSlotData(cur, sl);
+            if (!sd.players.includes(guest)) {
+              sd.players.push(guest);
+              added = true;
+            }
+            setSlotData(cur, sl, sd.players, sd.tag);
+          });
+          if (added) {
             ensureLocalCanBall(guest);
             canBall.counts[guest] += 1;
           }
-          cur.isOn = true; guestInput.value = "";
-          syncPost({ action: "join", court: cur.number, player: guest, tag: cur.tag, durationHours: defaultHours });
+          guestInput.value = "";
+          syncPost({
+            action: "join",
+            court: cur.number,
+            slot: selectedSlot,
+            durationHours: defaultHours,
+            player: guest,
+            tag: curSlotData.tag
+          });
           render();
         };
 
@@ -880,29 +1224,29 @@
           btn.type = "button"; btn.textContent = `${n}번으로 이동`;
           btn.onclick = () => {
             const target = courts.find(x => x.number === n);
-            target.isOn = true; target.tag = cur.tag;
-            target.startedAt = target.startedAt || cur.startedAt || new Date().toISOString();
-            target.endAt = target.endAt || cur.endAt || new Date(Date.now() + defaultHours * 3600000).toISOString();
-            if (myName && cur.players.includes(myName)) {
-              cur.players = cur.players.filter(p => p !== myName);
-              if (cur.players.length === 0) { cur.isOn = false; cur.startedAt = null; cur.endAt = null; }
-              if (!target.players.includes(myName)) target.players.push(myName);
+            const fromData = getSlotData(cur, selectedSlot);
+            const toData = getSlotData(target, selectedSlot);
+            if (myName && fromData.players.includes(myName)) {
+              setSlotData(cur, selectedSlot, fromData.players.filter(p => p !== myName), fromData.tag);
+              if (!toData.players.includes(myName)) toData.players.push(myName);
+              setSlotData(target, selectedSlot, toData.players, toData.players.length === 1 ? fromData.tag : toData.tag);
             } else {
-              const moving = cur.players.slice();
-              cur.isOn = false; cur.players = []; cur.startedAt = null; cur.endAt = null;
-              moving.forEach(p => { if (!target.players.includes(p)) target.players.push(p); });
+              const merged = Array.from(new Set([...toData.players, ...fromData.players]));
+              setSlotData(cur, selectedSlot, [], fromData.tag);
+              setSlotData(target, selectedSlot, merged, fromData.tag);
             }
             selected = n;
-            syncPost({ action: "transfer", from: cur.number, to: n, player: myName, durationHours: defaultHours });
+            syncPost({ action: "transfer", from: cur.number, to: n, slot: selectedSlot, player: myName });
             render();
           };
           targets.appendChild(btn);
         }
 
         document.getElementById("offOneBtn").onclick = () => {
-          if (!confirm(`${cur.number}번 코트를 전체 OFF 할까요?`)) return;
-          cur.isOn = false; cur.players = []; cur.startedAt = null; cur.endAt = null; selected = null;
-          syncPost({ action: "toggle_off", court: cur.number, player: myName });
+          if (!confirm(`${cur.number}번 코트 (${slotRangeLabel(selectedSlot)}) 명단을 비울까요?`)) return;
+          setSlotData(cur, selectedSlot, [], "자유 이용");
+          selected = null;
+          syncPost({ action: "toggle_off", court: cur.number, slot: selectedSlot, player: myName });
           render();
         };
       }
@@ -911,9 +1255,11 @@
         const rawNick = nickInput.value.trim();
         if (!rawNick) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
         const curNtrp = ntrpSelect.value;
-        const targets = courts.filter(c => c.isOn && c.players.some(p => isSameIdentity(p, rawNick, curNtrp)));
-        if (!targets.length) { alert("현재 참여 중인 코트가 없습니다."); return; }
-        if (!confirm(`${targets.map(c => c.number + "번").join(", ")} 코트에서 떠나기(퇴장) 처리할까요?`)) return;
+        const targets = courts.filter(c =>
+          getSlotData(c, selectedSlot).players.some(p => isSameIdentity(p, rawNick, curNtrp))
+        );
+        if (!targets.length) { alert(`${slotRangeLabel(selectedSlot)} 시간대에 참여 중인 코트가 없습니다.`); return; }
+        if (!confirm(`[${slotRangeLabel(selectedSlot)}] ${targets.map(c => c.number + "번").join(", ")} 코트에서 떠나기(퇴장) 처리할까요?`)) return;
         leaveCourtsByIdentity(targets);
       };
 
@@ -988,18 +1334,17 @@
 
       document.getElementById("closeBtn").onclick = () => { selected = null; render(); };
       document.getElementById("allOffBtn").onclick = () => {
-        if (!confirm("전체 코트를 OFF 할까요? (오늘 캔볼 제출 현황은 유지됩니다)")) return;
-        courts.forEach(c => { c.isOn = false; c.players = []; c.startedAt = null; c.endAt = null; });
+        if (!confirm(`[${slotRangeLabel(selectedSlot)}] 시간대의 전체 코트를 비울까요? (다른 시간대와 캔볼 현황은 유지됩니다)`)) return;
+        courts.forEach(c => setSlotData(c, selectedSlot, [], "자유 이용"));
         selected = null;
-        syncPost({ action: "all_off", player: getMyName() });
+        syncPost({ action: "all_off", slot: selectedSlot, player: getMyName() });
         render();
       };
       document.getElementById("shareBtn").onclick = async () => {
-        const active = courts.filter(c => c.isOn);
+        const active = courts.filter(c => getSlotData(c, selectedSlot).players.length > 0);
         const lines = active.map(c => {
-          const endClock = formatClock(c.endAt);
-          const names = c.players.length ? `${c.players.join(", ")} · ${c.players.length}명` : "사용중";
-          return `${c.number}번(${names} | ${c.tag}${endClock ? ` ~${endClock}` : ""})`;
+          const d = getSlotData(c, selectedSlot);
+          return `${c.number}번(${d.players.join(", ")} · ${d.players.length}명 | ${d.tag})`;
         });
         const cbLines = Object.entries(canBall.submitted || {})
           .map(([name, s]) => {
@@ -1009,7 +1354,7 @@
           })
           .filter(Boolean);
         const cbTxt = cbLines.length ? `\n캔볼 제출: ${cbLines.join(", ")}` : "";
-        const msg = `[신대레포츠공원 그저테니스]\n${lines.length ? lines.join(" / ") : "이용 중 코트 없음"}${cbTxt}\n${location.href}`;
+        const msg = `[신대레포츠공원 그저테니스 · ${slotRangeLabel(selectedSlot)}]\n${lines.length ? lines.join(" / ") : "이용 중 코트 없음"}${cbTxt}\n${location.href}`;
         try { await navigator.clipboard.writeText(msg); alert("카카오톡 공유 문구가 복사되었습니다."); } catch { alert(msg); }
       };
 
@@ -1017,7 +1362,6 @@
       render();
       poll();
       setInterval(poll, 4000);
-      setInterval(() => { if (courts.some(c => c.isOn)) render(); }, 30000);
     });
   </script>
 </body>
