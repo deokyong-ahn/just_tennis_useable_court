@@ -202,28 +202,30 @@
       gap: 6px;
       flex-wrap: wrap;
     }
-    .slot-strip {
-      display: flex;
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
       gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      -webkit-overflow-scrolling: touch;
     }
-    .slot-strip::-webkit-scrollbar { height: 6px; }
-    .slot-strip::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    @media (max-width: 760px) {
+      .slot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
     .slot-btn {
-      flex: 0 0 auto;
-      padding: 8px 11px;
-      border-radius: 10px;
+      width: 100%;
+      padding: 7px 6px;
+      border-radius: 9px;
       background: #0b1220;
       border: 1px solid #334155;
       color: #cbd5e1;
-      font-size: 0.82rem;
-      display: inline-flex;
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 2px;
+      line-height: 1.15;
     }
     .slot-btn.has-people { border-color: rgba(52, 211, 153, 0.55); color: #d1fae5; }
+    .slot-btn.mine { border-color: #fbbf24; box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.45); }
     .slot-btn.checked { outline: 2px solid #38bdf8; }
     .slot-btn.active {
       background: #10b981;
@@ -231,19 +233,8 @@
       color: #022c22;
       box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
     }
-    .slot-check-mark { font-size: 0.72rem; font-weight: 900; color: #38bdf8; }
-    .slot-btn.active .slot-check-mark { color: #022c22; }
-    .slot-count {
-      font-size: 0.7rem;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      color: inherit;
-    }
-    .slot-btn.active .slot-count {
-      background: rgba(2, 44, 34, 0.22);
-      color: #022c22;
-    }
+    .slot-top-line { display: flex; align-items: center; gap: 3px; font-weight: 800; }
+    .slot-sub-line { font-size: 0.66rem; opacity: 0.9; }
     .mode-pill.on { background: #0284c7; color: #fff; }
 
     .today-summary-box {
@@ -261,41 +252,50 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-    .today-summary-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 180px;
-      overflow-y: auto;
-    }
-    .today-summary-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .summary-table-wrap {
+      overflow-x: auto;
+      max-height: 260px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
       background: #0b1220;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.82rem;
     }
-    .today-summary-name {
-      font-weight: 800;
-      color: #6ee7b7;
-      min-width: 72px;
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+      min-width: 520px;
     }
-    .today-summary-chip {
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #e0f2fe;
+    .summary-table th, .summary-table td {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 5px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .summary-table th {
+      position: sticky;
+      top: 0;
+      background: #132038;
+      color: #bae6fd;
+      z-index: 1;
+    }
+    .summary-slot-cell { cursor: pointer; white-space: nowrap; font-weight: 800; color: #6ee7b7; }
+    .summary-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 1px 3px 1px 0;
+      padding: 2px 6px;
       border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #f8fafc;
+      font-size: 0.71rem;
     }
-    .today-summary-chip:hover {
-      background: rgba(56, 189, 248, 0.3);
+    .summary-chip.mine {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #fbbf24;
+      color: #fef3c7;
+      cursor: pointer;
     }
 
     .nick-left, .wait-controls {
@@ -499,23 +499,46 @@
 
       <div class="slot-box">
         <div class="slot-head">
-          <label>이용 시간대 선택 (06:00 ~ 22:00)</label>
+          <label>이용 시간대 (06~21시 한눈에 선택)</label>
           <div class="slot-actions">
             <span class="nick-hint" id="selectedSlotHint">선택됨: -</span>
             <button type="button" class="mode-pill on" id="multiSelectToggleBtn">다중 선택 ON</button>
             <button type="button" id="addRangeToCheckedBtn">+연속 추가</button>
-            <button type="button" id="clearCheckedSlotsBtn">체크 초기화</button>
+            <button type="button" id="clearCheckedSlotsBtn">초기화</button>
           </div>
         </div>
-        <div class="slot-strip" id="slotStrip"></div>
+        <div class="slot-grid" id="slotStrip"></div>
       </div>
 
       <div class="today-summary-box">
         <div class="today-summary-head">
-          <label>오늘 전체 참여 요약 (<span id="todaySummaryCount">0</span>명)</label>
-          <span class="nick-hint">칩을 누르면 해당 시간대로 바로 이동합니다</span>
+          <label>시간대 전체 참여 요약표 (내 칩 클릭 시 퇴장)</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <select id="summaryCourtSelect" title="일괄 반영할 코트">
+              <option value="1">1번 코트</option>
+              <option value="2">2번 코트</option>
+              <option value="3">3번 코트</option>
+              <option value="4">4번 코트</option>
+              <option value="5">5번 코트</option>
+              <option value="6">6번 코트</option>
+              <option value="7">7번 코트</option>
+              <option value="8">8번 코트</option>
+            </select>
+            <button type="button" class="primary" id="bulkJoinCheckedBtn">체크 시간 내 참여</button>
+            <button type="button" class="warn-exit" id="bulkLeaveCheckedBtn">체크 시간 내 퇴장</button>
+          </div>
         </div>
-        <div class="today-summary-list" id="todaySummaryList"></div>
+        <div class="summary-table-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th style="width:74px;">시간</th>
+                <th>코트별 참여 현황 (클릭해 수정)</th>
+              </tr>
+            </thead>
+            <tbody id="todaySummaryBody"></tbody>
+          </table>
+        </div>
       </div>
 
       <div class="wait-box">
@@ -605,7 +628,7 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const API_URL = "https://script.google.com/macros/s/AKfycby8-nOCXUUr8gG1TB7LN-nbxx8CHVhoXdfF8hS-FnTtFdXS76aN5MAcuv2EiTugM75_/exec";
+      const API_URL = "https://script.google.com/macros/s/AKfycbyXPZri1q3-PARQX7FhmC8nWSZWQZbtxFMuG9A9jNQN0CbsfoVlkjIKhvAwg-7AtZlt/exec";
       const ADMIN_PIN = "2027";
       const NICK_KEY = "just_tennis_nickname";
       const NTRP_KEY = "just_tennis_ntrp";
@@ -762,6 +785,11 @@
         return Boolean(match && match[1].trim() === base);
       }
 
+      function isMineInSlot(slot, rawNick, curNtrp) {
+        if (!rawNick) return false;
+        return courts.some(c => getSlotData(c, slot).players.some(p => isSameIdentity(p, rawNick, curNtrp)));
+      }
+
       function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, s => ({
           "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -835,26 +863,34 @@
       function renderSlots() {
         const strip = document.getElementById("slotStrip");
         const modeBtn = document.getElementById("multiSelectToggleBtn");
+        const rawNick = nickInput.value.trim();
+        const curNtrp = ntrpSelect.value;
+
         modeBtn.textContent = multiSelectMode ? "다중 선택 ON" : "다중 선택 OFF";
         modeBtn.classList.toggle("on", multiSelectMode);
 
         const orderedChecked = TIME_SLOTS.filter(sl => checkedSlots.has(sl));
         document.getElementById("selectedSlotHint").textContent = multiSelectMode
-          ? `다중 체크(${orderedChecked.length}개): ${orderedChecked.length ? orderedChecked.map(s => Number(s.slice(0, 2)) + "시").join(", ") : "없음"}`
-          : `선택 시간대: ${slotRangeLabel(selectedSlot)}`;
+          ? `체크(${orderedChecked.length}): ${orderedChecked.map(s => Number(s.slice(0, 2)) + "시").join(",") || "없음"}`
+          : `기준: ${slotRangeLabel(selectedSlot)}`;
 
         strip.innerHTML = "";
         TIME_SLOTS.forEach(slot => {
           const total = getSlotTotalPlayers(slot);
           const isChecked = multiSelectMode && checkedSlots.has(slot);
+          const isMine = isMineInSlot(slot, rawNick, curNtrp);
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "slot-btn"
             + (total > 0 ? " has-people" : "")
+            + (isMine ? " mine" : "")
             + (isChecked ? " checked" : "")
             + (slot === selectedSlot ? " active" : "");
           const hourNum = Number(slot.slice(0, 2));
-          btn.innerHTML = `${isChecked ? `<span class="slot-check-mark">✓</span>` : ""}<span>${hourNum}시</span>${total > 0 ? `<span class="slot-count">${total}</span>` : ""}`;
+          btn.innerHTML = `
+            <span class="slot-top-line">${isChecked ? "✓" : ""}${hourNum}시${isMine ? "★" : ""}</span>
+            <span class="slot-sub-line">${total > 0 ? `${total}명` : "-"}</span>
+          `;
           btn.onclick = () => {
             selectedSlot = slot;
             if (multiSelectMode) {
@@ -870,55 +906,62 @@
       }
 
       function renderTodaySummary() {
-        const listEl = document.getElementById("todaySummaryList");
-        const countEl = document.getElementById("todaySummaryCount");
-        if (!listEl || !countEl) return;
+        const tbody = document.getElementById("todaySummaryBody");
+        if (!tbody) return;
+        const rawNick = nickInput.value.trim();
+        const curNtrp = ntrpSelect.value;
 
-        const map = new Map();
+        tbody.innerHTML = "";
         TIME_SLOTS.forEach(slot => {
-          const hour = Number(slot.slice(0, 2));
+          const hourNum = Number(slot.slice(0, 2));
+          const courtEntries = [];
           courts.forEach(c => {
             const d = getSlotData(c, slot);
-            d.players.forEach(name => {
-              if (!map.has(name)) map.set(name, []);
-              map.get(name).push({ slot, hour, courtNumber: c.number });
+            if (d.players.length) courtEntries.push({ court: c, players: d.players, tag: d.tag });
+          });
+
+          const tr = document.createElement("tr");
+          const tdSlot = document.createElement("td");
+          tdSlot.className = "summary-slot-cell";
+          tdSlot.textContent = `${hourNum}시`;
+          tdSlot.onclick = () => {
+            selectedSlot = slot;
+            render();
+            document.getElementById("grid")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          };
+          tr.appendChild(tdSlot);
+
+          const tdBody = document.createElement("td");
+          if (!courtEntries.length) {
+            tdBody.innerHTML = `<span class="nick-hint">비어 있음 (시간 클릭 시 이동)</span>`;
+          } else {
+            courtEntries.forEach(({ court, players }) => {
+              players.forEach(p => {
+                const mine = isSameIdentity(p, rawNick, curNtrp);
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "summary-chip" + (mine ? " mine" : "");
+                chip.textContent = `${court.number}번 ${p}${mine ? " ×" : ""}`;
+                chip.title = mine ? "클릭하면 이 시간·코트에서 퇴장" : `${slotRangeLabel(slot)} ${court.number}번 코트로 이동`;
+                chip.onclick = async () => {
+                  if (mine) {
+                    const d = getSlotData(court, slot);
+                    setSlotData(court, slot, d.players.filter(x => x !== p), d.tag);
+                    selectedSlot = slot;
+                    render();
+                    await syncPost({ action: "leave", court: court.number, slot, player: p });
+                  } else {
+                    selectedSlot = slot;
+                    selected = court.number;
+                    render();
+                  }
+                };
+                tdBody.appendChild(chip);
+              });
             });
-          });
-        });
-
-        const entries = Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0], "ko"));
-        countEl.textContent = entries.length;
-        listEl.innerHTML = "";
-
-        if (!entries.length) {
-          listEl.innerHTML = `<span class="nick-hint">아직 오늘 참여 등록된 인원이 없습니다.</span>`;
-          return;
-        }
-
-        entries.forEach(([name, items]) => {
-          const row = document.createElement("div");
-          row.className = "today-summary-row";
-
-          const nameSpan = document.createElement("span");
-          nameSpan.className = "today-summary-name";
-          nameSpan.textContent = name;
-          row.appendChild(nameSpan);
-
-          items.forEach(it => {
-            const chip = document.createElement("button");
-            chip.type = "button";
-            chip.className = "today-summary-chip";
-            chip.textContent = `${it.hour}시(${it.courtNumber}번)`;
-            chip.onclick = () => {
-              selectedSlot = it.slot;
-              selected = it.courtNumber;
-              render();
-              document.getElementById("grid")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            };
-            row.appendChild(chip);
-          });
-
-          listEl.appendChild(row);
+          }
+          tr.appendChild(tdBody);
+          tbody.appendChild(tr);
         });
       }
 
@@ -936,6 +979,52 @@
       document.getElementById("clearCheckedSlotsBtn").onclick = () => {
         checkedSlots = new Set([selectedSlot]);
         renderSlots();
+      };
+
+      document.getElementById("bulkJoinCheckedBtn").onclick = async () => {
+        const myName = getMyName();
+        if (!myName) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
+        const courtNum = Number(document.getElementById("summaryCourtSelect").value) || 1;
+        const targetCourt = courts.find(c => c.number === courtNum);
+        const slotsToJoin = TIME_SLOTS.filter(sl => checkedSlots.has(sl));
+        if (!targetCourt || !slotsToJoin.length) { alert("반영할 시간대를 1개 이상 체크해 주세요."); return; }
+
+        applyJoinToCourt(targetCourt, myName, slotsToJoin, getSlotData(targetCourt, selectedSlot).tag);
+        selected = targetCourt.number;
+        render();
+        await syncPost({
+          action: "join",
+          court: targetCourt.number,
+          slot: selectedSlot,
+          slots: slotsToJoin,
+          durationHours: slotsToJoin.length,
+          player: myName
+        });
+      };
+
+      document.getElementById("bulkLeaveCheckedBtn").onclick = async () => {
+        const rawNick = nickInput.value.trim();
+        if (!rawNick) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
+        const curNtrp = ntrpSelect.value;
+        const targetSlots = TIME_SLOTS.filter(sl => checkedSlots.has(sl));
+        if (!targetSlots.length) { alert("퇴장할 시간대를 1개 이상 체크해 주세요."); return; }
+
+        const jobs = [];
+        targetSlots.forEach(sl => {
+          courts.forEach(c => {
+            const d = getSlotData(c, sl);
+            const matched = d.players.filter(p => isSameIdentity(p, rawNick, curNtrp));
+            if (!matched.length) return;
+            setSlotData(c, sl, d.players.filter(p => !matched.includes(p)), d.tag);
+            matched.forEach(targetName => jobs.push({ courtNumber: c.number, slot: sl, targetName }));
+          });
+        });
+        if (!jobs.length) { alert("체크된 시간대에서 내 참여 기록을 찾지 못했습니다."); return; }
+
+        render();
+        for (const job of jobs) {
+          await syncPost({ action: "leave", court: job.courtNumber, slot: job.slot, player: job.targetName });
+        }
       };
 
       function renderNotices() {
