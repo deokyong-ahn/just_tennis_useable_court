@@ -246,6 +246,58 @@
     }
     .mode-pill.on { background: #0284c7; color: #fff; }
 
+    .today-summary-box {
+      margin-top: 12px;
+      background: #121c30;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .today-summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .today-summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .today-summary-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #0b1220;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .today-summary-name {
+      font-weight: 800;
+      color: #6ee7b7;
+      min-width: 72px;
+    }
+    .today-summary-chip {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .today-summary-chip:hover {
+      background: rgba(56, 189, 248, 0.3);
+    }
+
     .nick-left, .wait-controls {
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 240px;
     }
@@ -450,12 +502,20 @@
           <label>이용 시간대 선택 (06:00 ~ 22:00)</label>
           <div class="slot-actions">
             <span class="nick-hint" id="selectedSlotHint">선택됨: -</span>
-            <button type="button" class="mode-pill" id="multiSelectToggleBtn">다중 선택 OFF</button>
+            <button type="button" class="mode-pill on" id="multiSelectToggleBtn">다중 선택 ON</button>
             <button type="button" id="addRangeToCheckedBtn">+연속 추가</button>
             <button type="button" id="clearCheckedSlotsBtn">체크 초기화</button>
           </div>
         </div>
         <div class="slot-strip" id="slotStrip"></div>
+      </div>
+
+      <div class="today-summary-box">
+        <div class="today-summary-head">
+          <label>오늘 전체 참여 요약 (<span id="todaySummaryCount">0</span>명)</label>
+          <span class="nick-hint">칩을 누르면 해당 시간대로 바로 이동합니다</span>
+        </div>
+        <div class="today-summary-list" id="todaySummaryList"></div>
       </div>
 
       <div class="wait-box">
@@ -809,6 +869,59 @@
         });
       }
 
+      function renderTodaySummary() {
+        const listEl = document.getElementById("todaySummaryList");
+        const countEl = document.getElementById("todaySummaryCount");
+        if (!listEl || !countEl) return;
+
+        const map = new Map();
+        TIME_SLOTS.forEach(slot => {
+          const hour = Number(slot.slice(0, 2));
+          courts.forEach(c => {
+            const d = getSlotData(c, slot);
+            d.players.forEach(name => {
+              if (!map.has(name)) map.set(name, []);
+              map.get(name).push({ slot, hour, courtNumber: c.number });
+            });
+          });
+        });
+
+        const entries = Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0], "ko"));
+        countEl.textContent = entries.length;
+        listEl.innerHTML = "";
+
+        if (!entries.length) {
+          listEl.innerHTML = `<span class="nick-hint">아직 오늘 참여 등록된 인원이 없습니다.</span>`;
+          return;
+        }
+
+        entries.forEach(([name, items]) => {
+          const row = document.createElement("div");
+          row.className = "today-summary-row";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "today-summary-name";
+          nameSpan.textContent = name;
+          row.appendChild(nameSpan);
+
+          items.forEach(it => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "today-summary-chip";
+            chip.textContent = `${it.hour}시(${it.courtNumber}번)`;
+            chip.onclick = () => {
+              selectedSlot = it.slot;
+              selected = it.courtNumber;
+              render();
+              document.getElementById("grid")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            };
+            row.appendChild(chip);
+          });
+
+          listEl.appendChild(row);
+        });
+      }
+
       document.getElementById("multiSelectToggleBtn").onclick = () => {
         multiSelectMode = !multiSelectMode;
         if (multiSelectMode && checkedSlots.size === 0) checkedSlots.add(selectedSlot);
@@ -1086,6 +1199,7 @@
       function render() {
         renderNotices();
         renderSlots();
+        renderTodaySummary();
         renderWaitlist();
         renderCanBall();
         document.getElementById("lastLogText").textContent = `최근 변경: ${lastLog}`;
@@ -1135,7 +1249,7 @@
             <div class="court-svg-wrap">
               ${courtSvg}
               <div class="banner ${isOn ? "" : "off"}">
-                <span class="status-badge">${isOn ? `${d.players.length}명 참여` : "터치하여 참여"}</span>
+                <span class="status-badge">${isOn ? `${d.players.length}명 참여` : "터치하여 바로 참여"}</span>
                 ${chips}
               </div>
             </div>
@@ -1145,9 +1259,10 @@
             </div>
           `;
           card.onclick = () => {
-            if (!isOn && !multiSelectMode) {
+            if (!isOn) {
               if (!myName) { alert("상단 '내 이름'을 먼저 입력해 주세요."); nickInput.focus(); return; }
-              const slotsToJoin = getConsecutiveSlots(selectedSlot, defaultHours);
+              const slotsToJoin = getEffectiveSlots(defaultHours);
+              if (!slotsToJoin.length) { alert("참여할 시간대를 1개 이상 선택해 주세요."); return; }
               applyJoinToCourt(c, myName, slotsToJoin, d.tag);
               selected = c.number;
               syncPost({
